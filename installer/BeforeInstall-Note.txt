@@ -1,0 +1,8 @@
+LƯU Ý TRƯỚC KHI CÀI ĐẶT SMOOTHPET
+
+• Smooth là thanh taskbar / dock tùy biến chạy cùng các hiệu ứng và tiện ích nhanh.
+• PetCursor là một ứng dụng RIÊNG BIỆT (PetCursor.exe) nằm sẵn bên trong thư mục bạn chọn để cài đặt.
+• Hằng ngày chỉ cần mở Smooth từ shortcut ngoài Desktop hoặc Start Menu; không cần chạy riêng PetCursor.exe trừ khi muốn dùng độc lập (standalone).
+• Nếu đang mở PetCursor standalone, hãy tắt trước khi bật chế độ tích hợp trong Smooth.
+• File chưa ký số: nếu Windows SmartScreen cảnh báo, chỉ tiếp tục khi bạn tin cậy nguồn tải.
+• Dữ liệu thời tiết sử dụng Open-Meteo (CC BY 4.0). SmoothPet là dự án độc lập, không liên kết với Microsoft.

@@ -1,0 +1,25 @@
+﻿Build with Rust stable x64 MSVC, Visual Studio C++ Build Tools and Windows SDK. Open PowerShell in the directory with Cargo.toml.
+
+cargo test --workspace --locked --release
+cargo build --release --locked -p cat-app
+Copy-Item target/release/cat-cursor.exe PetCursor3D-30FPS-RoomV5.exe
+
+Pet Cursor 3D • Room V5 • Windows x64 • 30 FPS
+
+Quit the previous version from its tray menu before opening PetCursor3D-30FPS-RoomV5.exe. Keep the extracted files in a permanent folder. Rust is not required to run the app.
+
+To hide or show your pet, use Show Character or Hide Character in the tray menu.
+
+Right-click the tray icon beside the clock.
+• Skin shows the current pet. Choose another coat or animal from this menu.
+• Preview → Grooming shows a six-second grooming sequence on a cat. Keep the pointer still for the best view.
+• Preview → Test Room opens the room for 15 seconds.
+• Settings → Grooming Interval offers 20, 40 (default), 60 seconds or Off. The first sequence begins after eight seconds of sitting. Turning grooming off does not disable the room.
+• Settings also contains Cat Size, Pointer Dot, Volume, Ball, Start at Login, Language and Reload Settings and Skins.
+• Settings → Ball → Show Ball hides or shows the toy. Ball Settings changes its type, color and size.
+• To move startup to this version, turn off startup in your previous version before quitting it, then enable Start at Login here.
+
+After two minutes of mouse inactivity, a cat heads to its room. Move the pointer to bring it back. After 1 minute 30 seconds the white goose goes to its pond: it looks around, pecks the grass and swims laps. Test Room also previews the pond.
+Settings → Low Power Mode lowers the frame rate to 15 FPS and turns off the room light effects. Movement looks less smooth. Grooming is available only for cats.
+The app shares settings with earlier versions through %APPDATA%\cat-cursor\config.toml unless a local config.toml is present.
+Keep LICENSE when sharing. Check redistribution rights for the room image, goose model and supplied sounds. The executable is unsigned.
