@@ -1,0 +1,155 @@
+First launch|Chạy lần đầu
+On Windows x64, right-click the Windows ZIP, choose Extract All and open the extracted folder. Do not run from the ZIP.|Trên Windows x64, nhấp phải gói ZIP win64, chọn Extract All → Extract rồi mở thư mục vừa giải nén. Không chạy trực tiếp bên trong ZIP.
+Keep smooth.exe and PetCursor.exe side by side. Quit any previous Smooth session from About before opening a second copy.|Giữ smooth.exe và PetCursor.exe cạnh nhau. Nếu đang chạy bản cũ, mở bánh răng → Giới thiệu → Thoát trước khi chạy bản khác.
+For a trial, open the folder in Explorer, type powershell into its address bar and press Enter. Run .\smooth.exe --try to keep the Windows taskbar and shortcuts.|Để dùng thử, mở thư mục bằng Explorer, gõ powershell vào thanh địa chỉ và nhấn Enter. Chạy .\smooth.exe --try để giữ thanh tác vụ và phím tắt của Windows.
+Click the gear on the bar. In General, choose a language, enter your name and adjust Size until the labels fit. Changes apply as you go.|Nhấp bánh răng trên thanh. Trong Chung, bật Tiếng Việt, nhập tên, nhấn Enter và kéo Kích thước đến khi chữ dễ đọc. Thay đổi được áp dụng ngay.
+Use the minus button to minimize Settings. Click the gear to restore it. Use × inside Settings to close just this window.|Nhấn dấu trừ để thu nhỏ Cài đặt. Nhấp bánh răng để mở lại. Dấu × trong cửa sổ Cài đặt chỉ đóng cửa sổ này.
+To use normal mode, quit the trial from About and double-click smooth.exe. Enable taskbar replacement only when ready.|Muốn dùng bình thường, thoát bản thử ở Giới thiệu rồi nhấp đúp smooth.exe. Khi đã quen, bật thay thế thanh tác vụ Windows.
+
+Startup and performance|Khởi động và hiệu năng
+For an installed copy, choose General → Install Smooth if offered. The app is copied to your programs and added to Start. Choose a single copy for daily use.|Muốn cài vào máy, chọn Chung → Cài đặt Smooth nếu nút này xuất hiện. Ứng dụng được sao chép vào thư mục chương trình và thêm vào Start. Chỉ dùng một bản cho các lần chạy sau.
+Keep the extracted folder in a permanent location before enabling Start with Windows in General.|Đặt thư mục đã giải nén ở nơi cố định trước khi bật Khởi động cùng Windows trong Chung.
+Choose Normal for the standard startup entry. Choose Fast Startup to start at sign-in with a scheduled task.|Chọn Normal để dùng cơ chế khởi động thông thường. Chọn Fast Startup để chạy qua tác vụ khi đăng nhập.
+Choose Priority Startup to prioritize the bar and delay secondary services. Check the bar first, then wait for weather and PetCursor.|Chọn Priority Startup để ưu tiên thanh tác vụ và nạp dịch vụ phụ sau. Chờ thanh hiện rồi kiểm tra thời tiết và PetCursor.
+In General choose the 12-hour or 24-hour clock, set Monday as the first day if needed and enable Step aside for games to hide the bar in full screen.|Trong Chung, chọn đồng hồ 12 hoặc 24 giờ, đặt thứ Hai làm ngày đầu tuần nếu muốn và bật ẩn thanh khi chơi game toàn màn hình.
+Keep Adaptive Performance on to lower activity while idle, gaming or on battery. Check animation while moving the pointer.|Bật Hiệu năng thích ứng để giảm hoạt động khi rảnh, chơi game hoặc dùng pin. Di chuột để kiểm tra chuyển động khi tương tác.
+To undo automatic launch, switch Start with Windows off before moving the folder. Re-enable it from the new location.|Để đổi thư mục, tắt Khởi động cùng Windows trước khi di chuyển. Chạy ứng dụng ở vị trí mới rồi bật lại.
+
+Theme, text and motion|Giao diện và chuyển động
+Open Appearance. Choose a light or dark theme, or let the system decide. Open a panel to check the contrast.|Mở Giao diện. Chọn sáng, tối hoặc theo hệ thống. Mở thử một bảng để kiểm tra độ tương phản.
+For a blurred background choose Live, for a lighter effect choose Wallpaper, or choose Solid. Adjust Tint to taste.|Để làm mờ nền, chọn Live. Muốn nhẹ hơn, dùng Wallpaper hoặc nền đặc Solid. Chỉnh Tint để đổi độ đậm màu kính.
+Choose an accent and a readable font. Use General → Size for the whole interface if the text still looks small.|Chọn màu nhấn và phông chữ dễ đọc. Nếu chữ vẫn nhỏ, vào Chung → Kích thước để tăng tỷ lệ toàn giao diện.
+Choose Calm for gentler motion or turn off Animation effects in Windows. For a different colour only on the floating bar, use Bar instead.|Chọn Calm để chuyển động nhẹ hơn hoặc tắt Hiệu ứng hoạt hình trong Windows. Muốn đổi màu riêng thanh nổi, hãy vào Thanh ứng dụng.
+
+Prism and bar position|Thanh bar và kính Prism
+Open Bar and select the screen to adjust if using multiple displays. Choose the top or bottom edge and check the result.|Mở Thanh ứng dụng. Nếu có nhiều màn hình, chọn màn hình cần chỉnh. Chọn cạnh trên hoặc dưới và xem vị trí mới.
+Under Glass & colour try Prism under Finish. Start with opacity 72 and highlights 85. Raise opacity if your wallpaper obscures text.|Trong Glass & colour, chọn Bề mặt → Prism. Thử độ đục 72 và vùng sáng 85. Tăng độ đục nếu hình nền khiến chữ khó đọc.
+Try a dynamic theme for wallpaper, time or active app. Switch it off to keep a fixed colour.|Thử chủ đề động theo hình nền, thời gian hoặc ứng dụng đang dùng. Tắt chế độ động nếu muốn giữ một màu cố định.
+Enable auto-hide and move the pointer to the chosen edge to bring the bar back. Enable floating panels to keep icons still when opening a panel.|Bật tự ẩn rồi đưa chuột sát cạnh đã chọn để gọi thanh trở lại. Bật bảng nổi để biểu tượng đứng yên khi mở bảng.
+
+Island layout and Pill text|Bố cục và lời chào Pill
+Open Islands. Check the main layout before adjusting individual screens. Put frequently used items on the left, middle or right.|Mở Tiện ích. Kiểm tra bố cục chung trước khi chỉnh từng màn hình. Đặt mục thường dùng ở trái, giữa hoặc phải.
+In Status enable clock, weather, sound and network as needed. Choose a date format and when to show battery percentage. Weather requires a town.|Trong Trạng thái, bật đồng hồ, thời tiết, âm thanh và mạng nếu cần. Chọn kiểu ngày và khi nào hiện phần trăm pin. Thời tiết cần có thành phố.
+Select Text under Pill → Display. Enter a morning message such as Hello {name} · {time} and press Enter.|Chọn Pill → Hiển thị → Text. Nhập lời chào sáng như Chào {name} · {time} rồi nhấn Enter.
+Set the other time slots too. Morning runs 05–11, afternoon 12–17, evening 18–22 and night 23–04. Use {apps} or {volume} for live values.|Điền cả các khung giờ còn lại. Sáng 05–11, chiều 12–17, tối 18–22 và đêm 23–04. Dùng {apps} hoặc {volume} để hiện số cửa sổ hoặc âm lượng.
+Choose Auto to allow activities to take over. Turn on Hide titles when sharing your screen. Set Click to Hub for the six tabs.|Chọn Auto để hoạt động mới thay lời chào. Bật Ẩn tiêu đề khi chia sẻ màn hình. Đặt thao tác nhấp thành Hub để mở sáu thẻ.
+
+Pet Island and friends|Thú cưng và bạn chơi
+In Pet Setting choose Left, Middle or Right instead of Off. Check the preview above the controls and the actual bar.|Trong Thú cưng, chọn Trái, Giữa hoặc Phải thay cho Tắt. Đối chiếu khung xem trước trên cùng với thanh thật.
+Drag Length between 128 and 440 px. Start at 280 px for three pets. If another island disappears, shorten the pet area.|Kéo Chiều dài từ 128 đến 440 px. Thử 280 px cho ba thú. Nếu đảo khác biến mất vì thiếu chỗ, giảm chiều dài.
+Select a coat and compare Smooth with Pixel. Open Pet Party and choose Solo, Duo or Trio.|Chọn ngoại hình rồi thử nét Smooth và Pixel. Mở Nhóm thú, chọn Solo, Duo hoặc Trio tương ứng một, hai hoặc ba thú.
+Choose the second and third pets in the rows that appear. Click the part of the island occupied by the pet you want.|Chọn thú thứ hai và thứ ba ở các dòng vừa xuất hiện. Nhấp vào vùng của đúng con bạn muốn tương tác.
+Pick a background under Scenery. Adjust walk speed and sleep delay. To follow real weather, select a town in Weather and accounts and enable Pet Weather.|Chọn phông nền trong Khung cảnh. Chỉnh tốc độ đi và thời gian chờ ngủ. Để cảnh theo thời tiết thật, chọn thành phố ở Thời tiết và tài khoản rồi bật Thời tiết trên đảo.
+
+XP, tricks and outfits|XP, trò chơi và phụ kiện
+Click a pet once to pet it or twice in quick succession to feed it. Wait for its response before the next sequence.|Nhấp một lần để vuốt ve hoặc hai lần nhanh để cho ăn. Đợi thú phản ứng trước khi bắt đầu lượt khác.
+Click three times for yarn or four times to dance. Each completed sequence earns the island 3 XP.|Nhấp ba lần để ném len hoặc bốn lần để nhảy múa. Mỗi chuỗi hoàn tất cộng 3 XP cho đảo.
+Open Pet Evolution to check the shared progress bar. At 30 XP try the scarf. At 60 XP try the star charm and five clicks for a double jump.|Mở Tiến hóa thú cưng để xem thanh tiến độ chung. Ở 30 XP thử khăn quàng. Ở 60 XP thử bùa sao và nhấp năm lần để nhảy đôi.
+Enable Pet Emotion and play music. Watch for dancing and reactions to low battery or a recognized build result.|Bật Cảm xúc thú cưng rồi phát nhạc. Quan sát thú nhảy múa và phản ứng khi pin yếu hoặc khi ứng dụng nhận diện kết quả biên dịch.
+At 90 XP enable Moon coat. Toggle any unlocked accessory off to return to the original look.|Đạt 90 XP thì bật Lông trăng. Tắt phụ kiện đã mở khóa nếu muốn quay lại ngoại hình ban đầu.
+
+Enable PetCursor|Bật thú theo con trỏ
+Quit any independently running PetCursor from its tray menu. Open PetCursor Setting and enable PetCursor.|Thoát bản PetCursor chạy riêng bằng menu khay hệ thống. Mở Cài đặt PetCursor rồi bật PetCursor.
+Wait for Running. If disconnected, check that PetCursor.exe is next to smooth.exe and press Retry.|Chờ trạng thái Running. Nếu mất kết nối, kiểm tra PetCursor.exe nằm cạnh smooth.exe và nhấn Thử lại.
+Choose a character, turn off Hide character and move the pointer. If only a ball appears, reset Size to 100% and try Apply again in Preview.|Chọn nhân vật, tắt Ẩn nhân vật rồi di chuột. Nếu chỉ thấy bóng, đặt Kích thước về 100% và chạy Áp dụng lại trong Xem thử.
+Enable Interactive Pet World. With Pet Island visible, press Visit to invite your companion to the bar. Use the shortcut shown on this page to hide or show it.|Bật Tương tác với màn hình. Khi đảo thú đang hiện, nhấn Mời để gọi thú xuống thanh. Dùng phím tắt hiện trên trang này để ẩn hoặc hiện thú.
+For smoother motion turn Low power off and set Frame limit to 60. Low power caps the animation at 15 FPS.|Muốn chuyển động mượt hơn, tắt Tiết kiệm pin và đặt Giới hạn khung hình thành 60. Tiết kiệm pin giới hạn ở 15 FPS.
+
+Room, pond and ball|Kích thước phòng và bóng
+Choose a cat, dog, goose or Fish School. Rabbit and Hamster do not offer the room preview.|Chọn mèo, chó, ngỗng hoặc đàn cá. Thỏ và hamster không có nút xem thử phòng.
+Find Pet room size (%) just below Low power, above Ball. Drag between 50% and 120%. Start at 80%. Character size is independent.|Tìm Kích thước phòng thú (%) ngay dưới Tiết kiệm pin, phía trên Bóng. Kéo từ 50% đến 120%, thử 80% trước. Kích thước nhân vật là thanh khác.
+Under Preview run Test room for 15 seconds. In Motion set the room delay in seconds for cats, dogs and fish, or use Goose pond for geese.|Trong Xem thử, chạy Thử phòng trong 15 giây. Ở Chuyển động, đặt số giây chờ cho phòng mèo, chó và hồ cá hoặc chỉnh Goose pond cho ngỗng.
+Set Pet volume, then run Voice in Preview. With a cat selected, try Grooming and choose the interval or Off. Use Loading to preview the loading angle.|Chỉnh âm lượng thú rồi chạy thử giọng trong Xem thử. Với mèo, thử Chải lông rồi chọn chu kỳ hoặc Tắt. Dùng Loading để xem góc khi tải.
+Turn off Hide ball. Choose the type, colour and S, M or L. Drag and release the ball, then compare the bounce of Rubber with the roll of Marble.|Tắt Ẩn bóng. Chọn loại, màu và cỡ S, M hoặc L. Kéo rồi thả bóng, so độ nảy của Rubber với độ lăn của Marble.
+
+Pointer and movement|Con trỏ và chuyển động
+In Pointer choose Smart or Always for the dot. Set its radius and outline, then enter colours such as #FFFFFF and #000000.|Trong Con trỏ, chọn Smart hoặc Always cho chấm trỏ. Chỉnh bán kính và viền rồi nhập mã màu như #FFFFFF và #000000.
+Set Offset X and Y to zero. Adjust X for horizontal distance and Y for vertical distance. Move the mouse after each change.|Đặt Offset X và Y về 0. Chỉnh X để đổi khoảng cách ngang, Y để đổi khoảng cách dọc. Di chuột sau từng lần chỉnh.
+Try Spring 170 and Damping × 10 at 205. Increase Spring for faster following or increase Damping if the pet overshoots.|Thử Spring 170 và Damping × 10 ở 205. Tăng Spring để bám nhanh hơn hoặc tăng giảm chấn nếu thú dao động khi dừng.
+Sit after and Other pets sleep use tenths of a second. A value of 10 means one second. Room delays use whole seconds.|Thời gian ngồi và ngủ của thú khác tính theo phần mười giây. Giá trị 10 là một giây. Thời gian chờ phòng tính theo giây nguyên.
+For custom artwork enter the full path to the PNG and its matching TOML or JSON metadata under External sprite. Keep both files in place.|Nếu dùng sprite riêng, nhập đường dẫn đầy đủ tới PNG và tệp mô tả TOML hoặc JSON đi kèm ở External sprite. Giữ cả hai tệp đúng vị trí.
+
+Pill Hub and music|Pill Hub và âm nhạc
+Middle-click the Pill to open the Hub regardless of your normal click action. Hold Shift and scroll over the Pill to change tabs.|Nhấp chuột giữa trên Pill để mở Hub dù đã đổi thao tác nhấp trái. Giữ Shift rồi lăn chuột trên Pill để đổi thẻ.
+With the Hub open, use 1–6 or Ctrl + Tab for Now, Windows, Tools, Alerts, Live and Today. Select a window to return to it.|Khi Hub mở, dùng 1–6 hoặc Ctrl + Tab để chọn Hiện tại, Cửa sổ, Công cụ, Tin báo, Tiến độ và Hôm nay. Chọn cửa sổ để quay về ứng dụng.
+Play music in an app with Windows media controls. In Islands choose Music and enable Controls and Song progress.|Mở nhạc trong ứng dụng hỗ trợ điều khiển media của Windows. Trong Tiện ích chọn Music rồi bật Điều khiển và Tiến độ bài hát.
+Scroll over the collapsed Pill for volume. Try pause or next track. Drag below the title to seek if the player supports it.|Lăn chuột trên Pill thu gọn để chỉnh âm lượng. Thử tạm dừng hoặc chuyển bài. Kéo dưới tiêu đề để tua nếu trình phát hỗ trợ.
+
+Files and live activities|Tệp và tiến độ trực tiếp
+Drag a file from Explorer onto the Pill and release it. Open the receiving window and drag the staged item into it.|Kéo tệp từ Explorer lên Pill và thả. Mở cửa sổ đích rồi kéo mục đang giữ sang cửa sổ đó.
+Keep the original file in place until you verify the destination. The Pill is a temporary handoff, not a backup.|Giữ tệp gốc ở nguyên vị trí cho đến khi kiểm tra nơi nhận. Pill chỉ giữ tạm để chuyển tệp.
+In Islands enable Live Activities. Start a download or build and open Hub → Live to check recognized jobs. Some apps do not report progress.|Trong Tiện ích, bật Hoạt động trực tiếp. Bắt đầu tải tệp hoặc biên dịch rồi mở Hub → Tiến độ để xem tác vụ được nhận diện. Một số ứng dụng không báo tiến độ.
+Turn on Second activity to keep a second shortcut in sight. Use Today to check the next appointment, weather and tasks.|Bật Hoạt động thứ hai để hiện thêm lối tắt. Mở Hôm nay để xem lịch hẹn kế tiếp, thời tiết và việc cần làm.
+
+Pin and switch apps|Ghim và chuyển ứng dụng
+Launch an app, right-click its bar icon and choose Pin to keep it available. Right-click again to unpin.|Mở ứng dụng, nhấp phải biểu tượng trên thanh rồi chọn Ghim để giữ lối tắt. Nhấp phải lần nữa để bỏ ghim.
+In Apps and windows adjust icon size and magnification. Enable labels and Peek. Hover an icon and point at a preview before selecting it.|Trong Ứng dụng và cửa sổ, chỉnh cỡ biểu tượng và phóng đại. Bật nhãn và xem trước. Rê chuột qua biểu tượng rồi qua ảnh cửa sổ trước khi chọn.
+Turn on the Alt + Tab shortcut, hold Alt, tap Tab and type part of a window title. Release Alt to switch.|Bật phím tắt Alt + Tab, giữ Alt, nhấn Tab và gõ một phần tiêu đề cửa sổ. Thả Alt để chuyển.
+Use Task Star to search running apps and inspect RAM. Save work before End task, which can stop all processes of that name.|Dùng Ngôi sao tác vụ để tìm ứng dụng và xem RAM. Lưu công việc trước khi nhấn End task vì thao tác có thể dừng mọi tiến trình cùng tên.
+The × on the bar requests closing multiple apps. Save first. Middle-clicking an app also closes its windows if that option is on.|Nút × trên thanh yêu cầu đóng nhiều ứng dụng. Lưu dữ liệu trước. Nhấp giữa vào biểu tượng cũng đóng các cửa sổ của ứng dụng nếu đã bật tùy chọn đó.
+
+Save a window layout|Lưu bố cục cửa sổ
+Open two or more windows on one display. Place them as desired, then open Smart Window Manager and click Save layout.|Mở ít nhất hai cửa sổ trên cùng màn hình. Sắp xếp theo ý muốn, vào Smart Window Manager và nhấn Lưu bố cục.
+Choose Halves, Thirds, Grid or Focus. Click Arrange to tile the visible windows on this screen.|Chọn chia đôi, chia ba, lưới hoặc tập trung. Nhấn Sắp xếp để xếp các cửa sổ đang hiện trên màn hình này.
+Enable Snap zones. Hold Shift, drag the title bar into a zone and release the mouse first. Press Esc during dragging to cancel.|Bật Snap zones. Giữ Shift, kéo thanh tiêu đề vào một vùng rồi thả chuột trước. Nhấn Esc trong lúc kéo để hủy.
+Click Restore layout to return matching windows to saved positions. Reopen closed apps first.|Nhấn Khôi phục bố cục để đưa các cửa sổ tương ứng về chỗ đã lưu. Mở lại ứng dụng đã đóng trước khi khôi phục.
+
+Home, tasks and focus|Trang chủ và tập trung
+In Home panel enable Music, Timer and focus, To do, Calendar or Stash. Hide sections you rarely open.|Ở Bảng chính, bật Nhạc, Hẹn giờ và tập trung, Việc cần làm, Lịch hoặc Kho tạm. Tắt mục ít dùng.
+In Islands set Click to Home, then click the Pill. Middle-click still opens the Hub.|Vào Tiện ích, đặt Nhấp thành Home rồi nhấp Pill. Nhấp giữa vẫn mở Hub.
+Enter a task in To do and press Enter. Mark the item when complete. Check Today for your daily overview.|Nhập việc vào ô Việc cần làm rồi nhấn Enter. Đánh dấu khi hoàn thành. Xem thẻ Hôm nay để kiểm tra công việc trong ngày.
+Choose Focus length in Home panel, for example 25 minutes. Start the session from Home or enter timer 10 in Start for a ten-minute timer.|Chọn thời lượng tập trung trong Bảng chính, ví dụ 25 phút. Bắt đầu từ Home hoặc gõ timer 10 trong Tìm kiếm để hẹn mười phút.
+
+Wi-Fi and sound mixer|Wi-Fi và âm thanh
+Open Quick settings from the status area. In Settings → Quick settings choose the wide and small tiles and reorder them using the arrows.|Mở Cài đặt nhanh từ cụm trạng thái. Trong Cài đặt → Cài đặt nhanh, chọn ô rộng và ô nhỏ rồi dùng mũi tên để đổi vị trí.
+Open the Wi-Fi list and select your network. If the list is unavailable, use Network settings and check Windows permissions.|Mở danh sách Wi-Fi và chọn mạng. Nếu không thấy danh sách, mở Cài đặt mạng và kiểm tra quyền trong Windows.
+Drag the volume slider. Click the speaker to mute, then click it again to restore the previous level.|Kéo thanh âm lượng. Nhấp loa để tắt tiếng, nhấp lại để trở về mức cũ.
+Use the arrow beside volume to open the mixer. Select the output device and adjust a playing app separately. Start audio first if the app is missing.|Nhấn mũi tên cạnh âm lượng để mở bộ trộn. Chọn thiết bị đầu ra và chỉnh riêng ứng dụng đang phát. Nếu chưa thấy ứng dụng, phát âm thanh trước.
+
+Search and commands|Tìm kiếm và lệnh
+In Start and search enable Find files for indexed files. Choose a web search engine. Disable recent files if you share the screen.|Trong Start và tìm kiếm, bật Tìm tệp để dùng chỉ mục Windows. Chọn công cụ tìm web. Tắt tệp gần đây nếu chia sẻ màn hình.
+Open Start. Type part of an app name, use the arrow keys to select a result and press Enter. Backspace edits your query.|Mở Start. Gõ một phần tên ứng dụng, dùng phím mũi tên chọn kết quả và nhấn Enter. Dùng Backspace để sửa từ khóa.
+Try 24*7 to calculate or timer 10 for a timer. Type wiki followed by a topic, or use yt, gh or maps for a targeted search.|Thử 24*7 để tính hoặc timer 10 để hẹn giờ. Gõ wiki kèm chủ đề hoặc dùng yt, gh, maps để tìm tại dịch vụ tương ứng.
+For instructions, use the search box above this guide. Try phong or room. Click Contents to return to matches, then erase the query to see all topics.|Để tìm bài hướng dẫn, dùng ô phía trên trang này. Thử phong hoặc room. Nhấn Mục lục để về kết quả và xóa từ khóa để xem toàn bộ bài.
+
+Alerts and screenshots|Thông báo và ảnh chụp
+Enable Show in the pill and choose 4, 6, 10 or 20 seconds. If Windows denies access, open the settings link shown here and allow notifications.|Bật Hiện trên Pill và chọn 4, 6, 10 hoặc 20 giây. Nếu Windows chặn truy cập, nhấn liên kết cài đặt ở trang này để cho phép thông báo.
+Use Do not disturb for quiet time. Check Home for waiting alerts. To undo a mute, locate the app in Notifications and select Unmute.|Bật Không làm phiền khi cần yên tĩnh. Xem thông báo chờ ở Home. Muốn bật lại, tìm ứng dụng ở Thông báo và chọn Bỏ tắt tiếng.
+Enable Screenshots. Use Win + Shift + S to select a region, then drag the capture from the Pill while it is visible.|Bật Ảnh chụp màn hình. Nhấn Win + Shift + S để chọn vùng rồi kéo ảnh từ Pill khi ảnh còn hiện.
+Only enable login code suggestions on a private screen. Avoid pinning sensitive codes or sharing the clipboard.|Chỉ bật gợi ý mã đăng nhập trên màn hình riêng tư. Tránh ghim mã nhạy cảm hoặc chia sẻ bộ nhớ tạm.
+
+Keyboard and clipboard|Phím tắt và bộ nhớ tạm
+Quit --try and start normally to use replacement shortcuts. Open Shortcuts and enable one group at a time.|Thoát phiên --try và mở bình thường để dùng phím tắt thay thế. Mở Phím tắt rồi bật từng nhóm.
+Try Win for search, Win + 1 through 9 for pinned apps and Win + A for Quick settings.|Thử Win để tìm kiếm, Win + 1 đến 9 cho ứng dụng ghim và Win + A cho Cài đặt nhanh.
+Enable Remember what I copy in Privacy, then Win + V in Shortcuts. Copy a test sentence, press Win + V and search for a word.|Bật Ghi nhớ nội dung sao chép ở Quyền riêng tư, rồi bật Win + V ở Phím tắt. Sao chép một câu thử, nhấn Win + V và tìm một từ.
+Use Win + Ctrl + V for output and volume if enabled. If a shortcut conflicts with another tool, disable that group and try again.|Dùng Win + Ctrl + V để chọn đầu ra và âm lượng nếu đã bật. Khi phím tắt xung đột với ứng dụng khác, tắt nhóm đó rồi thử lại.
+
+AI limits and accounts|Hạn mức AI và tài khoản
+Open AI limits and look for available sources such as T3 Code or Claude. Turn on a detected source. An unavailable source cannot supply numbers.|Mở Hạn mức AI và tìm nguồn như T3 Code hoặc Claude. Bật nguồn đã nhận diện. Nguồn chưa có trên máy sẽ không cung cấp số liệu.
+For your own data click Copy next to the example, save it as a JSON file and enter its full path in Something else. Press Enter.|Để dùng dữ liệu riêng, nhấn Sao chép cạnh mẫu, lưu thành tệp JSON và nhập đường dẫn đầy đủ vào Nguồn khác. Nhấn Enter.
+Choose On the bar, In the panel or Hidden for each account. Select Dual rings, Battery cells, Liquid glass or Watch cat.|Chọn Trên thanh, Trong bảng hoặc Ẩn cho từng tài khoản. Chọn Vòng kép, Cục pin, Bình lỏng hoặc Mèo canh giờ.
+Check whether numbers represent used or remaining capacity. Enable warnings to hear when a limit approaches or resets.|Kiểm tra số liệu đang biểu thị phần đã dùng hay còn lại. Bật cảnh báo khi sắp đạt ngưỡng hoặc hạn mức được đặt lại.
+
+Weather and calendar|Thời tiết và lịch
+Type a town and wait for suggestions. Confirm the region and click Choose. Pick °C or °F, then open the weather island.|Gõ tên thành phố và chờ gợi ý. Kiểm tra khu vực rồi nhấn Chọn. Chọn °C hoặc °F rồi mở đảo thời tiết.
+To change locations remove the current town first. Open-Meteo needs a connection. Pet Weather uses the same town.|Để đổi địa điểm, xóa thành phố cũ trước. Open-Meteo cần kết nối mạng. Pet Weather dùng cùng thành phố.
+Copy your private HTTPS .ics calendar address from the provider, paste into Add a calendar and press Enter. Check Home → Calendar. Refresh runs every half hour.|Sao chép địa chỉ HTTPS .ics riêng tư từ dịch vụ lịch, dán vào Thêm lịch rồi nhấn Enter. Xem Home → Lịch. Lịch làm mới mỗi nửa giờ.
+Remove a subscription with Remove. For GitHub contributions enter the public username only. Never enter a password or access token.|Nhấn Xóa để bỏ đăng ký lịch. Muốn xem đóng góp GitHub, chỉ nhập tên người dùng công khai. Không nhập mật khẩu hoặc mã truy cập.
+
+Privacy and backup|Quyền riêng tư và sao lưu
+Open Privacy and disable clipboard history if you do not need it. Open Your data to inspect local files.|Mở Quyền riêng tư và tắt ghi nhớ bộ nhớ tạm nếu không cần. Mở Dữ liệu của bạn để xem tệp cục bộ.
+Before an upgrade select Settings in a file → Save. Pick a private folder and keep the backup separate from the app.|Trước khi nâng cấp, chọn Lưu cài đặt ra tệp → Lưu. Chọn thư mục riêng tư và giữ bản sao ngoài thư mục ứng dụng.
+Calendar addresses can be in this backup. Do not attach it to a public bug report or upload it with your code.|Bản sao có thể chứa địa chỉ lịch riêng. Không đính kèm vào báo lỗi công khai hoặc tải lên cùng mã nguồn.
+To restore, save your current preferences first. Use Load and select the trusted settings file. Check language, startup and island positions afterward.|Để khôi phục, lưu cấu hình hiện tại trước. Nhấn Nạp và chọn tệp cài đặt tin cậy. Sau đó kiểm tra ngôn ngữ, khởi động và vị trí đảo.
+
+Check for updates|Kiểm tra cập nhật
+Open About → See what is new for the latest published release of BinhDang23/SmoothPet. The page may be unavailable until the first public release.|Mở Giới thiệu → Xem có gì mới để xem bản phát hành mới nhất của BinhDang23/SmoothPet. Trang có thể chưa có cho đến khi phát hành công khai.
+Enable Look for new versions for periodic checks or click the version row button to check now. A check alone installs nothing.|Bật Tìm phiên bản mới để kiểm tra định kỳ hoặc nhấn nút ở dòng phiên bản để kiểm tra ngay. Việc kiểm tra chưa cài bản mới.
+When a compatible newer build appears, save your work. Choose Review & install, read the notes and confirm installation. Wait for SmoothPet to restart.|Khi có bản mới tương thích, lưu công việc. Chọn Xem và cài đặt, đọc ghi chú rồi xác nhận cài. Chờ SmoothPet khởi động lại.
+This updates smooth.exe only. For a complete update, back up settings, quit, extract the new Windows ZIP to a fresh folder and run its smooth.exe.|Thao tác này chỉ cập nhật smooth.exe. Muốn cập nhật cả bộ, sao lưu cài đặt, thoát, giải nén ZIP Windows mới vào thư mục riêng rồi chạy smooth.exe trong đó.
+
+Quit and recover|Thoát và khôi phục
+To exit completely use About → Quit. Closing Settings with × leaves the bar running. Check that the Windows taskbar returns.|Để thoát hẳn, chọn Giới thiệu → Thoát. Dấu × trong Cài đặt vẫn giữ thanh hoạt động. Kiểm tra thanh tác vụ Windows đã trở lại.
+If the bar is inaccessible, open the application folder in Explorer. Type powershell in the address bar, press Enter and run .\smooth.exe --quit.|Nếu không truy cập được thanh, mở thư mục ứng dụng trong Explorer. Gõ powershell vào thanh địa chỉ, nhấn Enter rồi chạy .\smooth.exe --quit.
+After Smooth exits, run .\smooth.exe --restore if the Windows taskbar is still missing. Test again with .\smooth.exe --try.|Sau khi Smooth thoát, chạy .\smooth.exe --restore nếu thanh tác vụ Windows vẫn mất. Thử lại bằng .\smooth.exe --try.
+If a problem persists, note the SmoothPet version, Windows version, display scale and steps to reproduce. Remove private content from screenshots before reporting.|Nếu lỗi còn lặp lại, ghi phiên bản SmoothPet, Windows, tỷ lệ màn hình và các bước tái hiện. Che dữ liệu riêng tư trong ảnh trước khi báo lỗi.

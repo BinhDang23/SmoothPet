@@ -16,6 +16,7 @@ popd
 copy /Y target\release\smooth.exe dist\smooth.exe || exit /b 1
 copy /Y smooth\LICENSE dist\LICENSE || exit /b 1
 copy /Y cat-cursor-main\LICENSE dist\PetCursor-LICENSE.txt || exit /b 1
-for %%F in (README.md TODO.md README.txt TODO.txt PetCursor-Manager.exe) do copy /Y "%%F" "dist\%%F" || exit /b 1
-echo Built SmoothPet V5.3.3 in dist.
+for %%F in (README.md README.vi.md PetCursor-Manager.exe) do copy /Y "%%F" "dist\%%F" || exit /b 1
+xcopy /E /I /Y docs dist\docs >nul || exit /b 1
+echo Built SmoothPet in dist.
 exit /b 0

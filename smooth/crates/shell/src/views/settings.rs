@@ -7,7 +7,8 @@ use crate::ui::*;
 use smooth_core::config::*;
 use smooth_core::date::minutes;
 use smooth_core::i18n::{english, percent, plural, tr};
-use smooth_core::release::Version;
+#[path = "guide.rs"]
+mod guide;
 use smooth_core::search::mentions;
 use smooth_core::tasks::Aside;
 use smooth_core::usage::seats;
@@ -37,6 +38,7 @@ fn page(p: Page) -> (char, &'static str) {
         Page::Ai => (g::BOLT, tr("AI limits")),
         Page::Feeds => (g::GLOBE, tr("Weather and accounts")),
         Page::Privacy => (g::SHIELD, tr("Privacy")),
+        Page::Guide => ('\u{E82D}', guide::lang("User guide", "Hướng dẫn")),
         Page::About => (g::INFO, tr("About")),
     }
 }
@@ -78,6 +80,9 @@ pub fn draw(ui: &mut Ui, p: Page) {
     ui.icon_button(head.cut_right(34.).center(32., 32.), '\u{E921}', "Minimize to bar", Act::MinimizeSettings).tip = Some("Minimize to bar".into());
     ui.text(if finding { tr("Find a setting") } else { page(p).1 }, head, 20.0, 600, c.text);
     a.cut_top(8.0);
+    if p == Page::Guide && !finding {
+        guide::header(ui, &mut a);
+    }
     // Measure the page by laying it out without painting.
     let h = 1e5 - fill(ui, rect(0.0, 0.0, a.w, 1e5), true, p);
     if finding && h == 0.0 {
@@ -320,6 +325,7 @@ fn rows(l: &mut List, p: Page) {
         Page::Ai => ai(l),
         Page::Feeds => feeds(l),
         Page::Privacy => privacy(l),
+        Page::Guide => guide::body(l),
         Page::About => about(l),
     }
 }
@@ -940,22 +946,20 @@ fn about(l: &mut List) {
     let cfg = &st.cfg;
     l.section(smooth_core::APP);
     let u = &st.update;
-    l.note(&format!(
-        "SmoothPet V{} · {}",
-        crate::SMOOTHPET_VERSION,
-        if smooth_core::i18n::language_code() == "vi" { "Cập nhật từ Smooth gốc sẽ thay thế bản tùy chỉnh này." } else { "Upstream Smooth updates replace this custom build." }
-    ));
-    let title = format!("{} {} · Smooth {}", tr("Version"), crate::SMOOTHPET_VERSION, Version::own());
+    let repo = smooth_core::release::REPO;
+    l.button("SmoothPet · GitHub", repo, tr("See what is new"), Act::Url(format!("https://github.com/{repo}/releases/latest")));
+    let title = format!("SmoothPet V{}", crate::SMOOTHPET_VERSION);
     let last = || u.looked.map_or(String::new(), |t| tr("looked at {}").replace("{}", &st.clock(minutes(t))));
     match (&u.stage, u.newer()) {
         (Stage::Fetching(_) | Stage::Ready, _) => drop(l.row(&title, tr("Fetching the new version"), 0.0)),
-        (_, Some(r)) => l.button(&title, &tr("Smooth {} is here").replace("{}", &r.version.to_string()), tr("See what is new"), Act::Open(What::Update)),
+        (_, Some(r)) => l.button(&title, &format!("{} SmoothPet {}", guide::lang("Available", "Đã có"), r.version), guide::lang("Review & install", "Xem và cài đặt"), Act::Open(What::Update)),
         (Stage::Looking, _) => drop(l.row(&title, tr("Looking for a new version…"), 0.0)),
         (Stage::Failed(e), _) => l.button(&title, e, tr("Look again"), Act::LookForUpdate),
-        (Stage::Rest, None) if u.looked.is_some() => l.button(&title, &format!("{} · {}", tr("This is the newest version"), last()), tr("Look again"), Act::LookForUpdate),
+        (Stage::Rest, None) if u.looked.is_some() => l.button(&title, &format!("{} · {}", guide::lang("No newer compatible release", "Chưa có bản mới tương thích"), last()), tr("Look again"), Act::LookForUpdate),
         (Stage::Rest, None) => l.button(&title, "", tr("Look for a new one"), Act::LookForUpdate),
     }
     l.toggle(tr("Look for new versions"), tr("Asks GitHub a few times a day; nothing is installed by itself"), cfg.general.updates, |c| c.general.updates ^= true);
+    l.note(guide::lang("Updates replace smooth.exe only. For PetCursor, download the complete Windows ZIP from Releases.", "Trình cập nhật chỉ thay smooth.exe. Để cập nhật cả PetCursor, tải gói ZIP Windows từ mục Releases."));
     l.note(tr("Free software under the GPL 3.0 licence. An independent project, not connected with Microsoft."));
     l.button(tr("Quit"), tr("The Windows taskbar comes back at once"), tr("Quit"), Act::Quit);
 }

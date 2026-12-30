@@ -1,5 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-pub const SMOOTHPET_VERSION: &str = "5.3.3";
+pub const SMOOTHPET_VERSION: &str = env!("CARGO_PKG_VERSION");
 mod activity;
 mod acts;
 mod app;
@@ -100,7 +100,7 @@ fn main() {
         "--install" => end(install::install()),
         "--uninstall" => end(install::uninstall()),
         "--claude-statusline" => install::claude_line(),
-        "--version" => println!("SmoothPet V{} · {} {}", SMOOTHPET_VERSION, smooth_core::APP, env!("CARGO_PKG_VERSION")),
+        "--version" => println!("SmoothPet {}", SMOOTHPET_VERSION),
         "--help" | "-h" | "/?" => println!("{HELP}"),
         other => {
             eprintln!("unknown option: {other}\n{HELP}");

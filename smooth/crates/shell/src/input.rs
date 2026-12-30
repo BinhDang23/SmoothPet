@@ -971,6 +971,7 @@ impl App {
             What::Widget(smooth_core::config::Island::Pill) if self.st.deck.0 == crate::views::hub::TASKS => Some(Field::Tasks),
             What::Start => Some(Field::Search),
             What::Clips => Some(Field::Clips),
+            What::Settings(Page::Guide) if self.st.draft(Field::Find).is_empty() => Some(Field::Guide),
             What::Settings(_) => Some(Field::Find),
             _ => None,
         }
@@ -1063,7 +1064,7 @@ impl App {
             win::Ime::Preedit(s, cursor) => {
                 let t = self.st.drafts.entry(f).or_default();
                 t.set_preedit(&s, cursor);
-                if matches!(f, Field::Search | Field::Find) {
+                if matches!(f, Field::Search | Field::Find | Field::Guide) {
                     self.st.search_preview = Some((f, t.display_text()));
                     self.edited(f);
                 }
@@ -1118,6 +1119,11 @@ impl App {
                 self.later(Tick::Files, 120);
                 self.dirty |= topic::SEARCH;
             }
+            Field::Guide => {
+                self.st.guide_topic = None;
+                self.st.resume_settings.set(Some(0.));
+                self.dirty |= topic::VIEW;
+            }
             Field::Find => self.dirty |= topic::VIEW,
             Field::Town => self.later(Tick::Towns, 350),
             Field::Filter => self.filter_switcher(),
@@ -1160,7 +1166,7 @@ impl App {
             VK_ESCAPE if menu => return self.leave_menu(),
             VK_ESCAPE => {
                 match self.st.field {
-                    Some(f) if !self.st.draft(f).is_empty() && matches!(f, Field::Search | Field::Filter | Field::Clips | Field::Find) => {
+                    Some(f) if !self.st.draft(f).is_empty() && matches!(f, Field::Search | Field::Filter | Field::Clips | Field::Find | Field::Guide) => {
                         self.st.drafts.insert(f, TextBox::default());
                         self.dirty |= topic::EDIT;
                         self.edited(f);

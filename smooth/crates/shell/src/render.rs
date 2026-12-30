@@ -263,6 +263,16 @@ fn pick(st: &mut State, name: &str) -> Option<Vec<What>> {
             st.field = Some(Field::Find);
             What::Settings(Page::General)
         }
+        "about-local" => What::Settings(Page::About),
+        "guide" => What::Settings(Page::Guide),
+        "guide-pet" => {
+            st.guide_topic = Some(5);
+            What::Settings(Page::Guide)
+        }
+        "guide-find" => {
+            st.drafts.insert(Field::Guide, TextBox::new("pet"));
+            What::Settings(Page::Guide)
+        }
         "about" => {
             st.update = new_version(true);
             What::Settings(Page::About)

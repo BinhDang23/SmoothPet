@@ -102,10 +102,11 @@ pub enum Page {
     Ai,
     Feeds,
     Privacy,
+    Guide,
     About,
 }
 impl Page {
-    pub const ALL: [Page; 16] = [
+    pub const ALL: [Page; 17] = [
         Page::General,
         Page::Look,
         Page::Bar,
@@ -121,6 +122,7 @@ impl Page {
         Page::Ai,
         Page::Feeds,
         Page::Privacy,
+        Page::Guide,
         Page::About,
     ];
 }
@@ -154,6 +156,7 @@ pub enum Field {
     Clips,
     /// The search in the settings.
     Find,
+    Guide,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -198,6 +201,9 @@ pub enum Act {
     Pet,
     PetStatus,
     Gear,
+    GuideTopic(Option<usize>),
+    ClearGuide,
+    GuideTop,
     MinimizeSettings,
     Layout(u8),
     Deck(u8, usize),
@@ -442,6 +448,7 @@ pub enum Pill {
 }
 
 pub struct State {
+    pub guide_topic: Option<usize>,
     pub parked: Option<(Page, f32, Option<String>, String)>,
     pub resume_settings: std::cell::Cell<Option<f32>>,
     pub last_page: Page,
@@ -630,6 +637,7 @@ impl State {
         let accent = smooth_core::color::rgb(0x7aa2f7);
         let now = os::util::local_now();
         State {
+            guide_topic: None,
             parked: None,
             resume_settings: std::cell::Cell::new(None),
             last_page: Page::General,

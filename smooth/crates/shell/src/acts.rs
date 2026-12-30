@@ -690,6 +690,22 @@ impl App {
                 self.st.claude_ready = crate::install::claude_ready();
                 self.dirty |= topic::VIEW | topic::LIMITS;
             }
+            Act::GuideTopic(topic) => {
+                self.st.guide_topic = topic;
+                self.st.resume_settings.set(Some(0.));
+                self.dirty |= topic::VIEW;
+            }
+            Act::ClearGuide => {
+                self.st.drafts.remove(&Field::Guide);
+                self.st.search_preview = None;
+                self.st.guide_topic = None;
+                self.st.resume_settings.set(Some(0.));
+                self.dirty |= topic::EDIT | topic::VIEW;
+            }
+            Act::GuideTop => {
+                self.st.resume_settings.set(Some(0.));
+                self.dirty |= topic::VIEW;
+            }
             Act::LookForUpdate => self.look_for_update(),
             Act::Update => {
                 if let (Some(r), false) = (self.st.update.newer().cloned(), self.st.update.busy()) {
@@ -852,7 +868,7 @@ impl App {
             a.dirty |= topic::EDIT;
         };
         match f {
-            Field::Tasks | Field::Search | Field::Filter | Field::Clips | Field::Find => {}
+            Field::Tasks | Field::Search | Field::Filter | Field::Clips | Field::Find | Field::Guide => {}
             Field::Todo | Field::Agenda => {
                 let today = self.st.today();
                 // On another day's page a day has to be named only to mean a different one.
