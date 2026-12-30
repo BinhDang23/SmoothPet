@@ -4,7 +4,7 @@
 
 <p align="center">A floating taskbar for Windows 11. Keep your pets, your apps and your next meeting in sight.</p>
 
-<p align="center"><a href="#start">Get started</a>　·　<a href="#gallery">Gallery</a>　·　<a href="#build">Build</a>　·　<a href="https://github.com/BinhDang23/SmoothPet/releases">Releases</a>　·　<a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center"><a href="#start">Get started</a>　·　<a href="#gallery">Gallery</a>　·　<a href="#build">Build</a>　·　<a href="https://github.com/BinhDang23/SmoothPet/releases">Download App</a>　·　<a href="README.vi.md">Tiếng Việt</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/prism-dark.png">
