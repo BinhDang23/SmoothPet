@@ -1,100 +1,177 @@
+<p align="center"><img src="docs/images/banner.svg" width="100%" alt="SmoothPet · Pet Island, Pill Hub &amp; PetCursor for Windows 11"></p>
+
 <h1 align="center">SmoothPet</h1>
-<p align="center">A Windows desktop shell based on <a href="https://github.com/fursonek/smooth">Smooth</a>, combined with an interactive Bar Pet and bundled 3D PetCursor — written in Rust.</p>
+
+<p align="center">A floating taskbar for Windows 11. Keep your pets, your apps and your next meeting in sight.</p>
 <p align="center">
-  <a href="https://github.com/BinhDang23/SmoothPet/releases/latest">Download</a> ·
-  <a href="TODO.md">Roadmap</a> ·
-  <a href="BUILD.md">Build from source</a> ·
-  <a href="PETCURSOR-BRIDGE.md">PetCursor Bridge</a>
+  <a href="#start"><b>Get started</b></a> ·
+  <a href="#pets">Pet Island</a> ·
+  <a href="#hub">Pill Hub</a> ·
+  <a href="#limits">AI limits</a> ·
+  <a href="#build">Build from source</a> ·
+  <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-<!-- Bỏ comment dòng dưới khi bạn đã thêm ảnh banner vào docs/images/banner.png -->
-<!-- <p align="center"><img src="docs/images/banner.png" width="100%" alt="SmoothPet bar with Pill Hub, Prism glass theme and PetCursor"></p> -->
+Pin a few apps, start a timer and drop a file onto the pill to pick up later. When a build finishes, the pets on your bar can celebrate with you. SmoothPet pairs the native Rust desktop shell from [Smooth](https://github.com/fursonek/smooth) with a **Pet Island** on the bar and an optional **PetCursor** that follows your pointer.
 
-**SmoothPet** takes the place of the Windows taskbar, Start menu, Alt+Tab, and quick settings. It is a native Rust shell rendered with Windows Composition — no browser engine, no account, no background telemetry — paired with **Pet Island** on the bar and **PetCursor** (`PetCursor.exe`), a companion desktop pet bundled right inside the same installation folder.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/prism-dark.png">
+  <img src="docs/images/prism-light.png" width="100%" alt="Prism bar with three cats, a music player, pinned apps and battery status">
+</picture>
 
-> **State: V5.3.3, active fork.** It runs carefully alongside your taskbar, and `smooth.exe --try` launches it next to the normal Windows taskbar without changing anything.
->
-> **Note on Windows SmartScreen:** Binaries are currently unsigned, so Windows Defender may show an ML heuristic warning (`Wacatac.!ml`). Source code is fully open under GPLv3 / MIT for review and self-building.
+<a id="start"></a>
+## Try it alongside the Windows taskbar
 
-## What it does
+For Windows x64, check [Releases](https://github.com/BinhDang23/SmoothPet/releases) for a packaged build or [build from source](#build). If you have the portable ZIP, extract the whole folder and keep `smooth.exe` and `PetCursor.exe` together.
 
-**The bar & glass themes** offer one island per thing: open apps, date & weather, CPU/RAM/disk/network, AI plan limits, GitHub activity, tray icons, and a quick close button. Choose **Classic, Glass, Liquid, Solid, or Prism** with 10 preset palettes, custom `#RRGGBB` colours, opacity, and highlights. Drag islands and apps to reorder them, hide automatically, or show the bar on every monitor.
+Quit any running copy of Smooth, then open PowerShell in the application folder and run
 
-**Pet Island (on the bar)** brings a living cat right onto the taskbar with **12 skins**, **12 scenes** (including Aurora & Starfield), **Smooth / Pixel** rendering styles, adjustable length, walk speed, sleep timer, and speech bubbles. Single-click to pet, double-click to feed, triple-click to play with yarn, and right-click for status.
-
-**PetCursor (separate bundled app)** lives inside the same install folder (`PetCursor.exe`) and follows your cursor in 3D:
-- **11 characters:** Black, Orange, Tuxedo, Calico, Siamese, White, Maine Coon, Dog, Hamster, Rabbit, and Goose.
-- **Interactive toys & rooms:** Yarn, Basket, Tennis, Beach, and Dots balls (drag & throw), plus idle Cat Room and Goose Pond scenes.
-- **Controlled directly from Smooth:** open *Settings → PetCursor Setting* to toggle, switch skins, scale (`35–300%`), FPS limit (`15–60`), low-power mode, grooming, dot indicator, and external PNG sprites without restarting.
-- *Standalone mode:* launching `PetCursor.exe` directly opens its own system tray menu. Close the standalone instance before enabling the integrated mode inside Smooth.
-
-**The Pill & Hub** sits in the middle showing music with live seeking, timers, Focus sessions, notifications, login codes, screenshots, and greetings. Click to open the **Hub** with **Now**, **Windows**, and **Tools** tabs.
-
-**Task Star (Ngôi sao tác vụ)** replaces the Today button on the Pill: hover to enlarge and sparkle, click to open a searchable, sortable list of running apps with per-app icons, RAM usage (GB), and quick End Task.
-
-**Start, Search & Alt+Tab** open instantly with <kbd>Win</kbd> and <kbd>Alt</kbd>+<kbd>Tab</kbd>, indexing apps, Steam games, files, quick math (`timer 10`, `yt lo-fi`, `gh rust`), and live window previews.
-
-**Clipboard (<kbd>Win</kbd>+<kbd>V</kbd>)** keeps texts, links, colours, files, and image previews with search and pinning.
-
-**AI plan limits** display compact quota rings on the bar by reading local data from [T3 Code](https://github.com/pingdotgg/t3code), the Claude app, Claude Code, Codex, or custom JSON/HTTPS feeds — showing remaining limits, reset times, and an animated quota cat indicator.
-
-**Quick settings** hold Wi-Fi, Bluetooth & device batteries, per-app volume mixer, brightness, power mode, colour picker, night light, and background tray icons (`In the background`) with pinning support.
-
-**Languages:** English, Tiếng Việt, Čeština, Deutsch, Español, Français, Italiano, Magyar, Polski, Português, Türkçe, Русский, 日本語, 简体中文, 繁體中文, and 한국어.
-
-| Keys | Action |
-|---|---|
-| <kbd>Win</kbd> or <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Start and search |
-| <kbd>Win</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | Switch to app on the bar (+ <kbd>Shift</kbd> for new window) |
-| <kbd>Win</kbd>+<kbd>A</kbd> | Quick settings |
-| <kbd>Win</kbd>+<kbd>N</kbd> | Notifications |
-| <kbd>Win</kbd>+<kbd>B</kbd> | Background tray icons |
-| <kbd>Win</kbd>+<kbd>V</kbd> | Clipboard history |
-| <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd> | Volume mixer & sound output |
-| <kbd>Alt</kbd>+<kbd>Tab</kbd> | Live window switcher (type to filter, <kbd>Del</kbd> to close) |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> | Hide / show PetCursor temporarily (fallback: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) |
-| Right-click Settings gear | Open Pet Setting directly |
-
-## Your taskbar always comes back
-
-- Settings and user data are stored separately in `%LOCALAPPDATA%\Smooth\` (or `SMOOTH_HOME`), so upgrading or reinstalling never resets your configuration.
-- Safe test mode: `.\smooth.exe --try` leaves the Windows taskbar and shortcuts untouched.
-- If the Windows taskbar ever fails to reappear, run from PowerShell in the install folder:
-
-| Command | Purpose |
-|---|---|
-| `.\smooth.exe --version` | Show version |
-| `.\smooth.exe --quit` | Quit Smooth cleanly |
-| `.\smooth.exe --restore` | Restore the Windows taskbar |
-| `.\smooth.exe --uninstall` | Uninstall Smooth |
-
-## Install
-
-1. Download **`SmoothPet_Setup.exe`** from [Releases](https://github.com/BinhDang23/SmoothPet/releases/latest).
-2. Run the installer — it defaults to `%LOCALAPPDATA%\Programs\SmoothPet` (no administrator rights required).
-3. Choose your optional shortcuts for **Smooth** and **PetCursor (separate app)** on the Desktop and Start Menu.
-4. Note: **PetCursor** is a separate executable (`PetCursor.exe`) installed inside the same folder. Simply launch **Smooth** for daily use and toggle PetCursor under *Settings → PetCursor Setting*.
-
-## Building from source
-
-Requires **Rust stable x64**, Cargo, and either MSVC (Visual Studio C++ Build Tools + Windows SDK) or MinGW-w64 (`x86_64-pc-windows-gnu`).
-
-```bat
-Build.cmd
+```powershell
+.\smooth.exe --try
 ```
 
-See [BUILD.md](BUILD.md) for detailed build/test steps and [PETCURSOR-BRIDGE.md](PETCURSOR-BRIDGE.md) for the JSON IPC bridge contract between Smooth and PetCursor.
+This keeps the Windows taskbar and system shortcuts active. To switch to SmoothPet, quit the trial from **Settings → About → Quit**, then open `smooth.exe` normally. Use the gear on the bar to open Settings. Right-click it to go straight to your pets.
 
-## Upstream credits
+<a id="pets"></a>
+## A little company on the bar
 
-- **Smooth** — [fursonek/smooth](https://github.com/fursonek/smooth)
-- **PetCursor** — MIT-licensed companion desktop pet (`cat-cursor-main/`)
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pet-snow.png">
+    <img src="docs/images/party.webp" width="78%" alt="A beagle, a Samoyed and a Mandarin duck playing ball on Pet Island">
+  </picture>
+</p>
 
-## Licence
+Open **Pet Setting → Pet Party** and choose **Solo**, **Duo** or **Trio**. Mix 22 skins with 16 backgrounds. Pick a moonlit lake in Smooth mode, switch to Pixel, or let **Pet Weather** follow the location you chose in Weather and accounts.
 
-- **SmoothPet** (modified from Smooth) is free software under **GNU GPL, version 3** (`LICENSE`). Corresponding source code is provided alongside releases.
-- The `motion`, `shapes`, and `compose` crates are available under **MIT or Apache 2.0**.
-- **PetCursor** is licensed under **MIT** (`cat-cursor-main/LICENSE` / `PetCursor-LICENSE.txt`).
-- Weather data is provided by [Open-Meteo](https://open-meteo.com/), licensed under **CC BY 4.0**.
+Click the part of the island where your pet lives. In Trio, each pet gets a third of the island.
 
-SmoothPet is an independent project, not affiliated with or endorsed by Microsoft. Windows is a trademark of Microsoft.
+| One click | Two | Three | Four | Five · 60 XP |
+| :---: | :---: | :---: | :---: | :---: |
+| Pet | Feed | Throw yarn | Dance | Double jump |
+
+Each sequence earns the island **3 XP**. Unlock a scarf at 30 XP, a star charm and double jump at 60, and the Moon coat at 90. With **Pet Emotion** enabled, pets can move to music, warn you about a low battery and react to builds that Live Activities detects.
+
+<details>
+<summary><b>Compare Pixel and Smooth</b></summary>
+
+<p align="center"><img src="docs/images/pet-pixel.png" width="49%" alt="Pixel · Aurora"> <img src="docs/images/pet-snow.png" width="49%" alt="Smooth · Snow"></p>
+
+For three pets, start with a length of 280 px. Right-click a pet to check hunger and happiness with speech bubbles enabled.
+</details>
+
+### Take a pet beyond the bar
+
+Turn on **PetCursor Setting → Enable PetCursor**. Choose from 17 characters, including a corgi, a rabbit and a school of five fish. Drag and release one of nine toys. A marble rolls farther, while a rubber ball bounces higher.
+
+<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Dog room with three available coat designs"> <img src="docs/images/aquarium.png" width="49%" alt="Five fish swimming in the aquarium"></p>
+
+The dog room above shows three breeds together for comparison. PetCursor hosts one companion or one school at a time. Use **Preview → Test room** to see a room for 15 seconds and adjust its size.
+
+With **Interactive Pet World** on, an idle pet may sleep, visit the island or perch on a window. To invite it over, put Pet Island on your primary display and choose **Play together → Visit** while the pet is outside its room.
+
+<a id="hub"></a>
+## One pill, six views
+
+Hold <kbd>Shift</kbd> and scroll over the pill to move between **Now**, **Apps**, **Tools**, **Alerts**, **Live** and **Today**. Once the Hub opens, press <kbd>1</kbd> through <kbd>6</kbd> to jump straight to a view. Scrolling over the collapsed pill changes volume.
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/live-dark.png"><img src="docs/images/live-light.png" width="49%" alt="Live shows downloads, builds, extraction and installation"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/today-dark.png"><img src="docs/images/today-light.png" width="49%" alt="Today shows weather, an upcoming meeting and a task"></picture>
+</p>
+
+- **Live Activities** tracks recognized downloads, builds, extractions and installs. A percentage appears when the source exposes progress. Short jobs can finish between checks.
+- **Today** puts the next appointment, weather and tasks together. Tick off a task without leaving the Hub.
+- **Task Star** opens a searchable list of running apps with memory usage. Save your work before using **End task**. It closes matching processes immediately.
+
+<a id="limits"></a>
+## How much is left this week?
+
+Open **Settings → AI limits → Display style**. Choose an available source such as Codex, Claude Code or T3 Code, or point SmoothPet at a JSON file or HTTPS feed. Each account shows its own reset times. The examples below use demo data.
+
+| Dual rings | Battery cells |
+| :---: | :---: |
+| ![Session and week](docs/images/limits-rings.png) | ![Twenty cells per limit](docs/images/limits-cells.png) |
+| **Liquid glass** | **Watch cat** |
+| ![Liquid levels](docs/images/limits-glass.png) | ![Cat following session allowance](docs/images/limits-cat.png) |
+
+The cat follows the **first limit** for each account. It runs above 50% remaining, slows down as you use more, and sleeps at 10% or less.
+
+
+
+## Make it yours
+
+Try **Bar → Glass & colour → Prism** with opacity at 72 and highlights at 85. Under **Dynamic Themes**, the bar can follow your wallpaper, the time of day or the active app. Move the bar to the top, let it hide automatically, or drag an island to the other end.
+
+In **Quick settings**, click the speaker to mute or unmute without losing your volume setting. When percentages are enabled, the battery shows the number inside the icon.
+
+<p align="center"><img src="docs/images/battery-full.png" width="32%" alt="100%"><img src="docs/images/battery-medium.png" width="32%" alt="43%"><img src="docs/images/battery-low.png" width="32%" alt="12%"></p>
+
+<details>
+<summary><b>Quick settings and the volume mixer</b></summary>
+
+<p align="center"><img src="docs/images/quick.png" width="49%" alt="Quick settings"> <img src="docs/images/mixer.png" width="49%" alt="Volume mixer"></p>
+
+Click the arrow next to the volume slider for per-app levels. Choose the tiles you use most in **Settings → Quick settings**.
+</details>
+
+<details>
+<summary><b>Arrange windows and save a layout</b></summary>
+
+Under **Apps and windows → Smart Window Manager**, save your layout before trying Halves, Thirds, Grid or Focus. With Snap zones enabled, hold <kbd>Shift</kbd> while dragging a title bar. Release the mouse first to snap, or press <kbd>Esc</kbd> to cancel. Restore layout matches windows that are still open.
+</details>
+
+<details>
+<summary><b>Keyboard shortcuts</b></summary>
+
+Enable the shortcut groups you want in **Settings → Shortcuts** when running normally.
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Win</kbd> | Search apps and files, calculate or type `timer 10` |
+| <kbd>Win</kbd> + <kbd>1</kbd> … <kbd>9</kbd> | Switch to a pinned app. Add Shift for a new window |
+| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Switch windows and type to filter |
+| <kbd>Win</kbd> + <kbd>A</kbd> / <kbd>N</kbd> / <kbd>B</kbd> | Quick settings / notifications / tray icons |
+| <kbd>Win</kbd> + <kbd>V</kbd> | Search clipboard history when enabled |
+| <kbd>Win</kbd> + <kbd>Ctrl</kbd> + <kbd>V</kbd> | Sound output and mixer |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | Toggle PetCursor. Use the shortcut shown in Settings if already assigned |
+
+</details>
+
+## Startup and recovery
+
+Under **General → Startup Mode**, Normal uses Windows startup apps. Fast starts at sign-in and waits for Explorer. Priority gives Smooth an above-normal priority and schedules PetCursor, Live Activities, weather and calendars after the bar appears. Selecting a mode enables automatic startup. To stop it, turn off **Start with Windows**.
+
+Quit from **Settings → About → Quit**. If you need to bring the Windows taskbar back manually, open PowerShell in the application folder and run these commands in order.
+
+```powershell
+.\smooth.exe --quit
+.\smooth.exe --restore
+```
+
+For upgrades, use a SmoothPet build. The upstream updater in About can replace the custom shell with Smooth.
+
+### Data and privacy
+
+Settings live in `%LOCALAPPDATA%\Smooth\config.toml` unless you set `SMOOTH_HOME`. Back up that folder before switching between Smooth and SmoothPet. The two share a data directory by default. Review clipboard history in **Privacy** and usage sources in **AI limits**. Weather, online calendars and remote feeds need network access.
+
+<a id="build"></a>
+## Build from source
+
+Use Rust stable x64, Cargo and the Windows linker for your toolchain. From the repository root, build the shell and its companion in PowerShell.
+
+```powershell
+$env:CARGO_TARGET_DIR = Join-Path $PWD 'target'
+cargo build --release --locked --manifest-path smooth/Cargo.toml -p smooth-shell
+cargo build --release --locked --manifest-path cat-cursor-main/Cargo.toml -p cat-app --features eco
+Copy-Item .\target\release\cat-cursor.exe .\target\release\PetCursor.exe
+.\target\release\smooth.exe --try
+```
+
+The shell lives in [smooth/](smooth/), the companion in [cat-cursor-main/](cat-cursor-main/). Their [bridge](PETCURSOR-BRIDGE.md) carries settings and interaction events. For bug reports, include your Windows version, display scaling and the steps that reproduce the issue. [Open an issue](https://github.com/BinhDang23/SmoothPet/issues).
+
+## Credits and licences
+
+SmoothPet is an independent project based on [fursonek/smooth](https://github.com/fursonek/smooth). The modified shell uses [GPL-3.0](LICENSE). The motion, shapes and compose crates offer MIT or Apache-2.0. PetCursor by aria uses the [MIT licence](cat-cursor-main/LICENSE). Weather data comes from [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+<p align="center"><a href="#start">Get started</a> · <a href="https://github.com/BinhDang23/SmoothPet">SmoothPet</a> · <a href="README.vi.md">Tiếng Việt</a></p>
