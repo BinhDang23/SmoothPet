@@ -1,14 +1,14 @@
 ﻿; =====================================================================
-; SmoothPet V5.4.0 — Inno Setup Installer Script
+; SmoothPet V5.4.1 — Inno Setup Installer Script
 ; Hỗ trợ cài mới lẫn tự động cập nhật ngầm (/VERYSILENT /DIR=...)
 ; =====================================================================
 
 #define MyAppName "SmoothPet"
-#define MyAppVersion "5.4.0"
+#define MyAppVersion "5.4.1"
 #define MyAppExeName "smooth.exe"
 #define MyPetExeName "PetCursor.exe"
-#if FileExists(SourcePath + "SmoothPet-V5.4.0-win64\SmoothPet\smooth.exe")
-  #define SourceDir "SmoothPet-V5.4.0-win64\SmoothPet"
+#if FileExists(SourcePath + "SmoothPet-V5.4.1-win64\SmoothPet\smooth.exe")
+  #define SourceDir "SmoothPet-V5.4.1-win64\SmoothPet"
 #elif FileExists(SourcePath + "..\dist\smooth.exe")
   #define SourceDir "..\dist"
 #else
@@ -65,6 +65,9 @@ Source: "{#SourceDir}\PetCursor-LICENSE.txt"; DestDir: "{app}"; Flags: ignorever
 Source: "{#SourceDir}\PetCursor-Manager.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\README*.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+Source: "{#SourceDir}\SHA256SUMS.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#SourceDir}\TODO.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]
 ; Start Menu (theo lựa chọn của người dùng)

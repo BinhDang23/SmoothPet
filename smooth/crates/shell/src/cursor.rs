@@ -59,9 +59,9 @@ fn settings(s: &Studio) -> String {
     };
     let ball = n("ball", 0, 0, 4) + 5 * n("hidden_ball", 0, 0, 1);
     serde_json::json!({
- "room_size":n("room_size",80,50,120),"pet_variant":n("coat",0,0,21),"toy_variant":n("ball",0,0,8),"adaptive":s.get("adaptive",1)!=0,"world":s.get("world",1)!=0,"extras":extras,"room_cat":n("room_cat",120,10,600),"room_goose":n("room_goose",90,10,600),"volume":n("volume",50,0,100),
+ "room_size":n("room_size",80,50,120),"pet_variant":n("coat",0,0,25),"toy_variant":n("ball",0,0,8),"adaptive":s.get("adaptive",1)!=0,"world":s.get("world",1)!=0,"extras":extras,"room_cat":n("room_cat",120,10,600),"room_goose":n("room_goose",90,10,600),"volume":n("volume",50,0,100),
  "display":{"show_cat":s.get("hide",0)==0,"fps_limit":n("fps",60,15,60),"language":(["en","ja","zh-CN","auto"][n("language",0,0,3) as usize])},
- "skin":{"preset":COATS[if n("coat",0,0,21)>10{7}else{n("coat",0,0,10) as usize}],"low_power":s.get("eco",0)!=0,"ball":[ball,n("ball_color",0,0,7),n("ball_size",1,0,2)],"groom_seconds":([40,20,60,0][n("groom",0,0,3) as usize]),"sprite_png":s.line("png"),"sprite_meta":s.line("meta")},
+ "skin":{"preset":COATS[if n("coat",0,0,25)>10{7}else{n("coat",0,0,10) as usize}],"low_power":s.get("eco",0)!=0,"ball":[ball,n("ball_color",0,0,7),n("ball_size",1,0,2)],"groom_seconds":([40,20,60,0][n("groom",0,0,3) as usize]),"sprite_png":s.line("png"),"sprite_meta":s.line("meta")},
  "cat":{"scale":n("scale",100,35,300) as f32/100.,"offset_x":n("x",0,-150,150),"offset_y":n("y",0,-150,150),"spring_stiffness":n("spring",170,20,800),"spring_damping":n("damping",205,40,1200) as f32/10.,"sit_after_secs":n("sit",10,0,200) as f32/10.,"idle_sleep_secs":n("sleep",22,1,600) as f32/10.},
  "dot":{"mode":(["off","smart","always"][n("dot",0,0,2) as usize]),"radius":n("radius",4,1,32),"stroke_width":n("outline",1,0,8),"fill_rgba":rgba("fill",smooth_core::color::Color::WHITE),"stroke_rgba":rgba("stroke",smooth_core::color::Color::BLACK)}
  }).to_string()

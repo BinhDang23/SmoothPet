@@ -24,6 +24,22 @@ Quit any running copy of Smooth, then open PowerShell in the application folder 
 
 This keeps the Windows taskbar and system shortcuts active. To switch to SmoothPet, quit the trial from **Settings → About → Quit**, then open `smooth.exe` normally. Use the gear on the bar to open Settings. Right-click it to go straight to your pets.
 
+<details>
+<summary>Verify your download before opening it</summary>
+
+From your Downloads folder in PowerShell, run the command matching your package.
+
+~~~powershell
+Get-FileHash .\SmoothPet_Setup.exe -Algorithm SHA256
+Get-FileHash .\SmoothPet-V5.4.1-win64.zip -Algorithm SHA256
+~~~
+
+Compare all 64 digits with the matching entry in **SHA256SUMS.txt** from a trusted release. If the values differ, stop and download the file again. The release also includes a separate list of checksums for the three EXEs in the app folder. After updating an individual component, use its new checksum.
+
+SHA-256 verifies file integrity. Use Microsoft Defender or another antivirus to scan for malware.
+
+</details>
+
 <a id="gallery"></a>
 
 ## Explore the bar
@@ -63,7 +79,27 @@ For three pets, start with a length of 280 px. Right-click a pet to check hunger
 <details>
 <summary><b>🐕　PetCursor　·　Dog room, aquarium and toys</b></summary>
 
-Turn on **PetCursor Setting → Enable PetCursor**. Choose from 22 options. Coral Reef brings a sea turtle, jellyfish, octopus, manta ray and pufferfish together. Select one to swim alone. Left-click to dash or right-click to spread out with a pink ripple. Drag and release one of nine toys. A marble rolls farther, while a rubber ball bounces higher.
+Turn on **PetCursor Setting → Enable PetCursor** and choose from 26 options. **Coral Reef** combines Clownfish, Blue Tang and Bannerfish. Choose one to swim alone. **Lagoon** brings together Sea Turtle, Jellyfish, Octopus, Manta Ray and Pufferfish.
+
+### V5.4.1 · Marine gestures
+
+| Gesture | Response |
+| --- | --- |
+| Left click | Each swimmer takes a bite. Golden flecks mark the catch. |
+| Double left click | Hearts float above the group. |
+| Right click | Coral Reef turns in a whirlpool. Lagoon sways around the octopus. |
+| Hold either button | Repeat its action. Release to finish the current motion. |
+| Scroll up or down | Reverse the current and send bubbles in that direction. |
+
+Try a right click with a single swimmer. Blue Tang draws a figure eight, Clownfish loops and Bannerfish bows. The turtle retracts its flippers, the jellyfish glows, the octopus releases ink, the ray banks and the pufferfish inflates.
+
+Select **Marine trick → Play** in the preview section to try the right-click action. For other gestures, choose an empty area first. The app under the pointer still receives clicks and scrolls. You can also drag and release one of nine toys.
+
+Start with **Frame limit** at **60**, **Low power** off, **Idle animation** set to **Adaptive** and size at **100%**. Smaller sizes reduce the drawing cost. **Low power** caps animation at 15 FPS. Set **Pet volume** to zero to mute bubbles.
+
+<p align="center"><img src="docs/images/marine.png" width="626" alt="Gallery of all eight marine companions in the aquarium"></p>
+
+<p align="center"><img src="docs/images/Reef-actions.png" width="340" alt="Feeding and whirlpool animation"></p>
 
 <p align="center"><img src="docs/images/kennel.png" width="49%" alt="Dog room with three available coat designs"> <img src="docs/images/aquarium.png" width="49%" alt="Coral Reef companions swimming together"></p>
 

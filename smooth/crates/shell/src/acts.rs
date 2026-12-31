@@ -81,8 +81,7 @@ impl App {
         let tasks = tab == crate::views::hub::TASKS;
         let next = (if tasks { tab } else { tab.min(crate::views::hub::TABS - 1) }, page);
         if tasks {
-            self.st.procs = smooth_platform::procs::list();
-            self.after(Tick::Tasks, 1500);
+            self.after(Tick::Tasks, 0);
         }
         if self.st.deck != next {
             self.show_focus(None);

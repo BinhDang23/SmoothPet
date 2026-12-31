@@ -1,4 +1,4 @@
-SmoothPet V5.4.0  ·  Windows 11 x64
+﻿SmoothPet V5.4.1  ·  Windows 11 x64
 
 TRƯỚC KHI CÀI ĐẶT
 
@@ -12,10 +12,10 @@ Mở Smooth từ Desktop hoặc Start. Nhấn bánh răng → Hướng dẫn đ�
 
 ĐIỂM MỚI
 
-• Hạn mức AI → Chỉ vòng. Vòng ngoài hiển thị ngày hoặc phiên khi nguồn chỉ có phiên. Vòng trong hiển thị tuần. Trắng là đầy, vàng là còn một nửa, đỏ là sắp hết.
-• Phím tắt → Alt+Tab. Chọn Cửa sổ, Tất cả tab hoặc Ứng dụng. Giữ Alt để các tab được hỗ trợ hiện ra, gõ để lọc rồi thả Alt. Các ứng dụng không chia sẻ tab qua Windows vẫn hiện theo cửa sổ.
-• PetCursor → Coral Reef. Chọn cả nhóm hoặc một trong năm sinh vật biển. Nhấp trái để bơi tới, nhấp phải để đổi hướng và tỏa hiệu ứng. Thử phòng để xem hồ cá.
-• Thời tiết trên đảo mặc định tắt. Lựa chọn đã lưu trước đó vẫn được ưu tiên.
+• Chọn Coral Reef để ngắm đàn cá hề, cá đuôi gai xanh và cá cờ. Lagoon là nhóm năm sinh vật biển. Bạn cũng có thể chọn riêng từng loài.
+• Nhấp trái để cho ăn, nhấp đúp để thả tim, nhấp phải để xem động tác đặc trưng. Giữ nút để lặp lại hoặc cuộn để tạo dòng nước. Thao tác vẫn được gửi tới ứng dụng bên dưới.
+• Đặt FPS cơ bản ở 60 và tắt Tiết kiệm pin để thử chuyển động. Chỉnh âm lượng thú nếu muốn giảm tiếng bọt nước.
+• Giảm tải khi bơi trong hồ, di chuyển chuột và mở Tác vụ trên Pill.
 
 CẬP NHẬT VÀ KHÔI PHỤC
 

@@ -104,14 +104,18 @@ impl Room {
         for (j, row) in frame.bgra.chunks_exact_mut(w as usize * 4).enumerate() {
             let v = j as f32 / h as f32;
             let center = sun + v * 0.32;
-            for (i, p) in row.chunks_exact_mut(4).enumerate() {
-                let d = (i as f32 / w as f32 - center).abs();
-                if d > 0.15 || p[3] < 255 {
-                    continue;
-                }
-                let k = 0.18 * (1. - d / 0.15).powi(2) * (1. - v * v);
-                for (b, c) in p.iter_mut().zip([189., 246., 255.]) {
-                    *b = (*b as f32 + (c - *b as f32) * k).round() as u8;
+            // Shade only the narrow sunbeam. Keep the rest as one memcpy.
+            let first=((center-0.15)*w as f32).max(0.) as usize;
+            let last=(((center+0.15)*w as f32).ceil() as usize).min(w as usize);
+            let falloff=46.08*(1.-v*v);
+            let step=1./(w as f32*0.15);
+            let mid=center*w as f32;
+            for (i,p) in row[4*first..4*last].chunks_exact_mut(4).enumerate() {
+                if p[3]<255 { continue; }
+                let light=1.-((i+first) as f32-mid).abs()*step;
+                let f=(light*light*falloff+0.5) as i32;
+                for (b,c) in p.iter_mut().zip([189,246,255]) {
+                    *b=(*b as i32+(((c-*b as i32)*f+128)>>8)) as u8;
                 }
             }
         }

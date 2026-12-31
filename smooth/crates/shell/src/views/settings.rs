@@ -1257,8 +1257,12 @@ fn cursor_page(l: &mut List) {
         "Character",
         "coat",
         0,
-        &["Black", "Orange", "Tuxedo", "Calico", "Siamese", "White", "Maine Coon", "Dog", "Hamster", "Rabbit", "Goose", "Corgi", "Dalmatian", "Husky", "Coral Reef", "Beagle", "Samoyed", "Sea Turtle", "Jellyfish", "Octopus", "Manta Ray", "Pufferfish"],
+        &["Black", "Orange", "Tuxedo", "Calico", "Siamese", "White", "Maine Coon", "Dog", "Hamster", "Rabbit", "Goose", "Corgi", "Dalmatian", "Husky", "Coral Reef", "Beagle", "Samoyed", "Sea Turtle", "Jellyfish", "Octopus", "Manta Ray", "Pufferfish", "Clownfish", "Blue Tang", "Bannerfish", "Lagoon"],
     );
+    if matches!(st.cfg.studio.get("coat", 0), 14 | 17..=25) && st.cfg.studio.get("cursor",0)!=0 {
+        l.note(guide::lang("Left click to feed, double click for hearts. Right click for a trick. Hold to repeat or scroll for waves.",
+          "Nhấp trái cho ăn, nhấp đúp thả tim. Nhấp phải để biểu diễn. Giữ để lặp lại, cuộn tạo sóng."));
+    }
     amount(l, "Size (%)", "scale", 100, 35, 300);
     options(l, "Language", "language", 0, &["EN", "日本語", "中文", "Auto"]);
     amount(l, "Pet volume (%)", "volume", 50, 0, 100);
@@ -1272,9 +1276,13 @@ fn cursor_page(l: &mut List) {
     options(l, "Colour", "ball_color", 0, &["Honey", "Coral", "Pink", "Purple", "Blue", "Teal", "Green", "Silver"]);
     options(l, "Size", "ball_size", 1, &["S", "M", "L"]);
     l.section("Preview · enable PetCursor first");
+    if matches!(st.cfg.studio.get("coat",0),14|17..=25) && st.cfg.studio.get("cursor",0)!=0 {
+        l.button(guide::lang("Marine trick","Biểu diễn dưới nước"),guide::lang("Try the right-click action","Thử hiệu ứng chuột phải"),
+            guide::lang("Play","Xem"),Act::Cursor("reef-swirl"));
+    }
     for (k, title) in [("room", "Test room · 15 s"), ("groom", "Grooming · cats"), ("meow", "Voice"), ("loading", "Loading"), ("reload", "Apply again")] {
         let coat = st.cfg.studio.get("coat", 0);
-        if (k == "room" && (8..10).contains(&coat)) || (k == "groom" && coat >= 7) {
+        if (matches!(coat,14|17..=25) && matches!(k,"meow"|"loading")) || (k == "room" && (8..10).contains(&coat)) || (k == "groom" && coat >= 7) {
             continue;
         }
         if st.cfg.studio.get("cursor", 0) != 0 {

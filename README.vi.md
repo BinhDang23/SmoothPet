@@ -24,6 +24,22 @@ Thoát bản Smooth đang chạy rồi mở PowerShell trong thư mục ứng d�
 
 Chế độ thử giữ thanh tác vụ và các phím tắt của Windows. Khi muốn chuyển sang SmoothPet, chọn **Settings → About → Quit** để thoát phiên thử rồi mở `smooth.exe` bình thường. Nhấp bánh răng để mở cài đặt hoặc nhấp phải để vào thẳng trang thú cưng.
 
+<details>
+<summary>Kiểm tra tệp tải về trước khi mở</summary>
+
+Trong thư mục tải về, chạy một trong hai lệnh sau bằng PowerShell tùy gói đã chọn.
+
+~~~powershell
+Get-FileHash .\SmoothPet_Setup.exe -Algorithm SHA256
+Get-FileHash .\SmoothPet-V5.4.1-win64.zip -Algorithm SHA256
+~~~
+
+So sánh đủ 64 ký tự với dòng cùng tên trong **SHA256SUMS.txt** của bản phát hành từ nguồn tin cậy. Nếu khác, dừng cài và tải lại. Bên trong thư mục ứng dụng cũng có mã kiểm tra ba tệp EXE của bản phát hành. Sau khi cập nhật riêng một thành phần, hãy đối chiếu với mã của phiên bản mới.
+
+SHA-256 giúp xác minh tệp. Để quét phần mềm độc hại, chọn tệp và dùng Microsoft Defender hoặc phần mềm chống virus của bạn.
+
+</details>
+
 <a id="gallery"></a>
 
 ## Khám phá thanh SmoothPet
@@ -63,9 +79,29 @@ Với ba con, hãy thử chiều dài 280 px. Bật bong bóng lời thoại r�
 <details>
 <summary><b>🐕　PetCursor　·　Phòng chó, hồ cá và đồ chơi</b></summary>
 
-Bật **Cài đặt PetCursor → Bật PetCursor** rồi chọn một trong 22 tùy chọn. Coral Reef có rùa biển, sứa, bạch tuộc, cá đuối và cá nóc. Chọn cả nhóm hoặc từng con. Nhấp trái để bơi tới, nhấp phải để tỏa ra kèm sóng hồng. Kéo rồi thả một trong chín loại bóng. Bi lăn xa hơn, còn bóng cao su nảy cao hơn.
+Bật **Cài đặt PetCursor → Bật PetCursor** rồi chọn một trong 26 tùy chọn. **Coral Reef** có cá hề, cá đuôi gai xanh và cá cờ. Chọn **Clownfish**, **Blue Tang** hoặc **Bannerfish** để nuôi riêng. **Lagoon** tập hợp rùa biển, sứa, bạch tuộc, cá đuối và cá nóc.
 
-<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Phòng chó minh họa ba giống chó"> <img src="docs/images/aquarium.png" width="49%" alt="Năm sinh vật biển trong hồ Coral Reef"></p>
+### V5.4.1 · Chơi với sinh vật biển
+
+| Thao tác | Phản ứng |
+| --- | --- |
+| Nhấp trái | Từng con đón viên thức ăn. Khi ăn xong, đốm sáng bung ra quanh miệng. |
+| Nhấp đúp trái | Trái tim nổi lên trên đàn cá. |
+| Nhấp phải | Coral Reef xoay đội hình. Lagoon lượn sóng quanh bạch tuộc. |
+| Giữ một nút | Lặp lại động tác của nút đó. Thả nút để kết thúc sau nhịp hiện tại. |
+| Cuộn lên hoặc xuống | Tạo dòng nước và bọt khí đổi hướng theo con lăn. |
+
+Khi chọn từng loài, thử nhấp phải để xem **Blue Tang** bơi hình số tám, **Clownfish** lượn vòng hoặc **Bannerfish** nghiêng mình. Rùa thu chân vào mai, sứa phát sáng, bạch tuộc phun mực, cá đuối lượn nghiêng và cá nóc phồng lên.
+
+Trong phần xem trước, chọn **Biểu diễn dưới nước → Xem** để thử động tác chuột phải. Thử các thao tác khác trên vùng trống an toàn vì ứng dụng dưới con trỏ vẫn nhận cú nhấp và cuộn. Bạn cũng có thể kéo rồi thả một trong chín loại bóng.
+
+Để ưu tiên chuyển động mượt, đặt **FPS cơ bản** ở **60**, tắt **Tiết kiệm pin** và để chuyển động khi rảnh ở **Adaptive**. Chọn **100%** để thử trước. Nếu dùng máy yếu hoặc đang chơi game, giảm kích thước hoặc bật **Tiết kiệm pin** để giới hạn ở 15 FPS. Giảm âm lượng thú nếu bạn muốn tắt tiếng bọt nước.
+
+<p align="center"><img src="docs/images/marine.png" width="626" alt="Bản xem trước tám loài của PetCursor trong hồ thủy sinh"></p>
+
+<p align="center"><img src="docs/images/Reef-actions.png" width="340" alt="Cho cá ăn và bơi xoáy"></p>
+
+<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Phòng chó minh họa ba giống chó"> <img src="docs/images/aquarium.png" width="49%" alt="Đàn cá trong hồ Coral Reef"></p>
 
 Hình phòng chó minh họa ba giống để bạn so sánh. Mỗi lần PetCursor hiển thị một thú hoặc một đàn cá. Chọn **Preview → Test room** để xem phòng trong 15 giây và kéo thanh chỉnh kích thước.
 

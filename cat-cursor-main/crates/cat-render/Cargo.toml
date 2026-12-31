@@ -13,3 +13,6 @@ pollster.workspace = true
 tiny-skia.workspace = true
 tracing.workspace = true
 wgpu.workspace = true
+
+[dev-dependencies]
+png = "0.18"

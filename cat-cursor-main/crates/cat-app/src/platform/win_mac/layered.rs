@@ -27,6 +27,7 @@ use winit::window::Window;
 pub struct Overlay {
     variant: u8,
     school: Layer,
+    reef: cat_render::layer::reef::Reef,
     epoch: std::time::Instant,
     sleeping_room: Option<(i32, i32, i32, f32)>,
     room_window: YarnWindow,
@@ -45,13 +46,28 @@ pub struct Overlay {
 }
 
 impl Overlay {
+    pub fn swimming_gesture(&self) -> bool {
+        self.builtin && cat_render::layer::reef::marine(self.variant) && self.reef.interacting()
+    }
+    pub fn preview_swim(&mut self, button: cat_core::MouseButton) {
+        if self.builtin && cat_render::layer::reef::marine(self.variant) {
+            self.reef.preview(button, self.epoch.elapsed().as_secs_f32());
+        }
+    }
+
+    pub fn swim_input(&mut self, input: cat_core::GlobalInput) {
+        if self.builtin && cat_render::layer::reef::marine(self.variant) {
+            self.reef.input(input, self.epoch.elapsed().as_secs_f32());
+        }
+    }
     pub fn set_habitat(&mut self, variant: u8, coat: cat_core::CatCoat) {
         if self.variant != variant {
             self.cache = SleepCache::default();
             self.cpu.breed(variant);
+            self.reef = Default::default();
             self.variant = variant;
         }
-        self.room_scene.habitat = if matches!(variant,14|17..=21) {
+        self.room_scene.habitat = if cat_render::layer::reef::marine(variant) {
             2
         } else if coat == cat_core::CatCoat::Dog {
             1
@@ -60,10 +76,12 @@ impl Overlay {
         };
     }
     pub fn room(&mut self, rect: Option<(i32, i32, i32)>, now: std::time::Instant, arrived: bool) {
-        self.sleeping_room = rect.filter(|_| arrived).map(|(x, y, w)| {
-            let start = self.room_time.map_or(now, |v| v.0);
-            (x, y, w, now.duration_since(start).as_secs_f32())
-        });
+        self.sleeping_room = rect
+            .filter(|_| arrived && self.room_scene.habitat != 2)
+            .map(|(x, y, w)| {
+                let start = self.room_time.map_or(now, |v| v.0);
+                (x, y, w, now.duration_since(start).as_secs_f32())
+            });
         if self.sleeping_room.is_some() {
             if let Some((start, _)) = self.room_time {
                 if !self.room_window.hwnd.is_null()
@@ -110,10 +128,15 @@ impl Overlay {
             .room_scene
             .draw(x, y, w, now.duration_since(start).as_secs_f32());
         let hwnd = self.room_window.hwnd;
-        if present(hwnd, self.origin, layer).is_err() {
+        if self
+            .room_window
+            .surface
+            .present(hwnd, self.origin, layer)
+            .is_err()
+        {
             return;
         }
-        if self.room_time.is_none() {
+        if self.room_time.is_none() || unsafe { IsWindowVisible(hwnd) } == 0 {
             unsafe {
                 if SetWindowPos(
                     hwnd,
@@ -168,6 +191,7 @@ impl Overlay {
             room_window: Default::default(),
             variant: 0,
             school: Layer::default(),
+            reef: Default::default(),
             epoch: std::time::Instant::now(),
             room_scene: Default::default(),
             room_time: None,
@@ -255,34 +279,34 @@ impl Overlay {
         if self.cache.key.is_some() && (!cacheable || self.cache.key != Some(key)) {
             self.cache = SleepCache::default();
         }
-        let layer: &Layer =
-            if self.builtin && matches!(self.variant,14|17..=21) && state.show_cat && state.has_cursor {
-                let t = self.epoch.elapsed().as_secs_f32();
-                let mut pos = state.cat_pos;
-                let mut yaw = state.yaw;
-                if let Some((x, y, w, age)) = self.sleeping_room {
-                    let phase = age * 0.85;
-                    pos = (
-                        (x as f32 + w as f32 * (0.5 + 0.24 * phase.sin())) / self.dpi,
-                        (y as f32 + w as f32 * (0.34 + 0.09 * (phase * 1.5).sin())) / self.dpi,
-                    );
-                    yaw = phase;
-                }
-                let pulse=(state.action_progress.clamp(0.,1.)*std::f32::consts::PI).sin();
-                let hit=match state.action{CatAction::PawLeft=>pulse,CatAction::PawRight=>-pulse,CatAction::PawBoth=>pulse,_=>0.};
-                self.school.reef(pos,scale,self.dpi,self.screen,t,yaw,self.variant,hit);
-                &self.school
-            } else if cacheable {
-                self.cache.key = Some(key);
-                let slot = &mut self.cache.frames[sleep_phase(state)];
-                slot.get_or_insert_with(|| {
-                    self.cpu
-                        .draw(state, dot, scale, self.dpi, self.screen)
-                        .clone()
-                })
-            } else {
-                self.cpu.draw(state, dot, scale, self.dpi, self.screen)
-            };
+        let layer: &Layer = if self.builtin
+            && cat_render::layer::reef::marine(self.variant)
+            && state.show_cat
+            && state.has_cursor
+        {
+            let t = self.epoch.elapsed().as_secs_f32();
+            self.reef.draw(
+                &mut self.school,
+                state.cat_pos,
+                scale,
+                self.dpi,
+                self.screen,
+                t,
+                state.yaw,
+                self.variant,
+            );
+            &self.school
+        } else if cacheable {
+            self.cache.key = Some(key);
+            let slot = &mut self.cache.frames[sleep_phase(state)];
+            slot.get_or_insert_with(|| {
+                self.cpu
+                    .draw(state, dot, scale, self.dpi, self.screen)
+                    .clone()
+            })
+        } else {
+            self.cpu.draw(state, dot, scale, self.dpi, self.screen)
+        };
         if state.show_cat && state.has_cursor && self.builtin && self.sleeping_room.is_none() {
             // Reject transparent or sliver frames. Retain the previous DIB and
             // rebuild the rig for the next attempt, including on first launch.
@@ -312,10 +336,13 @@ impl Overlay {
         if let Some((x, y, w, t)) = self.sleeping_room {
             let room = self.room_scene.draw(x, y, w, t);
             paint_cat(room, layer, self.water);
-            return present(self.pet_window.hwnd, self.origin, room);
+            return self
+                .pet_window
+                .surface
+                .present(self.pet_window.hwnd, self.origin, room);
         }
         let h = self.pet_window.hwnd;
-        present(h, self.origin, layer)?;
+        self.pet_window.surface.present(h, self.origin, layer)?;
         unsafe {
             let mut r = std::mem::zeroed();
             if self.valid
@@ -333,7 +360,7 @@ impl Overlay {
                     layer.height,
                     SWP_NOACTIVATE,
                 );
-                present(h, self.origin, layer)?;
+                self.pet_window.surface.present(h, self.origin, layer)?;
                 self.valid = GetWindowRect(h, &mut r) != 0
                     && r.right - r.left == layer.width
                     && r.bottom - r.top == layer.height;
@@ -404,71 +431,114 @@ fn room_contains_sleeping_cat() {
     assert_ne!(unsafe { GetWindowRect(test_window.hwnd, &mut rect) }, 0);
     assert_eq!((rect.right - rect.left, rect.bottom - rect.top), (310, 207));
 }
-fn present(hwnd: HWND, origin: (i32, i32), layer: &Layer) -> Result<(), String> {
-    let pos = POINT {
-        x: origin.0 + layer.x,
-        y: origin.1 + layer.y,
-    };
-    let size = SIZE {
-        cx: layer.width,
-        cy: layer.height,
-    };
-    let zero = POINT { x: 0, y: 0 };
-    let blend = BLENDFUNCTION {
-        BlendOp: 0,
-        BlendFlags: 0,
-        SourceConstantAlpha: 255,
-        AlphaFormat: 1,
-    };
-    let last = || std::io::Error::last_os_error().to_string();
-    // A top-down 32-bit DIB is exactly width * height * 4 bytes.
-    // Restore the previous object before destroying the bitmap and DC.
-    unsafe {
-        let mut info: BITMAPINFO = std::mem::zeroed();
-        info.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
-        info.bmiHeader.biWidth = size.cx;
-        info.bmiHeader.biHeight = -size.cy;
-        info.bmiHeader.biPlanes = 1;
-        info.bmiHeader.biBitCount = 32;
-        info.bmiHeader.biCompression = BI_RGB;
-        let dc = CreateCompatibleDC(null_mut());
-        if dc.is_null() {
-            return Err(last());
-        }
-        let mut bits = null_mut();
-        let bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
-        if bmp.is_null() || bits.is_null() {
-            let err = last();
-            if !bmp.is_null() {
-                DeleteObject(bmp);
+// One reusable, top-down DIB per overlay. The selected bitmap is always
+// restored on the creating UI thread, also when resizing or closing a window.
+#[derive(Default)]
+struct Surface {
+    dc: windows_sys::Win32::Graphics::Gdi::HDC,
+    bmp: windows_sys::Win32::Graphics::Gdi::HBITMAP,
+    old: windows_sys::Win32::Graphics::Gdi::HGDIOBJ,
+    bits: *mut std::ffi::c_void,
+    dims: (i32, i32),
+}
+impl Drop for Surface {
+    fn drop(&mut self) {
+        unsafe {
+            if !self.old.is_null() {
+                SelectObject(self.dc, self.old);
             }
-            DeleteDC(dc);
-            return Err(err);
+            if !self.bmp.is_null() {
+                DeleteObject(self.bmp);
+            }
+            if !self.dc.is_null() {
+                DeleteDC(self.dc);
+            }
         }
-        std::ptr::copy_nonoverlapping(layer.bgra.as_ptr(), bits.cast::<u8>(), layer.bgra.len());
-        let old = SelectObject(dc, bmp);
-        let result = if old.is_null() {
-            Err(last())
-        } else {
-            let ok = UpdateLayeredWindow(
+    }
+}
+impl Surface {
+    fn allocate(width: i32, height: i32) -> Result<Self, String> {
+        let mut s = Self {
+            dims: (width, height),
+            ..Default::default()
+        };
+        let last = || std::io::Error::last_os_error().to_string();
+        unsafe {
+            let mut info: BITMAPINFO = std::mem::zeroed();
+            info.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
+            info.bmiHeader.biWidth = width;
+            info.bmiHeader.biHeight = -height;
+            info.bmiHeader.biPlanes = 1;
+            info.bmiHeader.biBitCount = 32;
+            info.bmiHeader.biCompression = BI_RGB;
+            s.dc = CreateCompatibleDC(null_mut());
+            if s.dc.is_null() {
+                return Err(last());
+            }
+            s.bmp = CreateDIBSection(s.dc, &info, DIB_RGB_COLORS, &mut s.bits, null_mut(), 0);
+            if s.bmp.is_null() || s.bits.is_null() {
+                return Err(last());
+            }
+            s.old = SelectObject(s.dc, s.bmp);
+            if s.old.is_null() {
+                return Err(last());
+            }
+        }
+        Ok(s)
+    }
+    fn present(&mut self, hwnd: HWND, origin: (i32, i32), layer: &Layer) -> Result<(), String> {
+        let (w, h) = (layer.width, layer.height);
+        if w <= 0
+            || h <= 0
+            || (w as usize)
+                .checked_mul(h as usize)
+                .and_then(|v| v.checked_mul(4))
+                != Some(layer.bgra.len())
+        {
+            return Err("Invalid overlay size".into());
+        }
+        if self.dims != (w, h) {
+            *self = Self::allocate(w, h)?;
+        }
+        let pos = POINT {
+            x: origin.0 + layer.x,
+            y: origin.1 + layer.y,
+        };
+        let size = SIZE { cx: w, cy: h };
+        let zero = POINT { x: 0, y: 0 };
+        let blend = BLENDFUNCTION {
+            BlendOp: 0,
+            BlendFlags: 0,
+            SourceConstantAlpha: 255,
+            AlphaFormat: 1,
+        };
+        unsafe {
+            std::ptr::copy_nonoverlapping(
+                layer.bgra.as_ptr(),
+                self.bits.cast::<u8>(),
+                layer.bgra.len(),
+            );
+            if UpdateLayeredWindow(
                 hwnd,
                 null_mut(),
                 &pos,
                 &size,
-                dc,
+                self.dc,
                 &zero,
                 0,
                 &blend,
                 ULW_ALPHA,
-            );
-            let r = if ok == 0 { Err(last()) } else { Ok(()) };
-            SelectObject(dc, old);
-            r
-        };
-        DeleteObject(bmp);
-        DeleteDC(dc);
-        result
+            ) == 0
+            {
+                return Err(std::io::Error::last_os_error().to_string());
+            }
+        }
+        Ok(())
     }
+}
+#[cfg(test)]
+fn present(hwnd: HWND, origin: (i32, i32), layer: &Layer) -> Result<(), String> {
+    Surface::default().present(hwnd, origin, layer)
 }
 
 use cat_render::layer::ball::Ball;
@@ -537,6 +607,7 @@ struct YarnWindow {
     hwnd: HWND,
     painted: Option<(Ball, f32, f32)>,
     pixels: Layer,
+    surface: Surface,
 }
 impl YarnWindow {
     fn input(&self) -> (bool, bool) {
@@ -625,7 +696,7 @@ impl YarnWindow {
         layer.bgra.clear();
         layer.bgra.resize((16 * pad * pad) as usize, 0);
         b.paint(layer, scale, dpi);
-        present(self.hwnd, origin, layer)?;
+        self.surface.present(self.hwnd, origin, layer)?;
         if self.painted.is_none() || unsafe { IsWindowVisible(self.hwnd) == 0 } {
             unsafe {
                 if SetWindowPos(

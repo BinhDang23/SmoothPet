@@ -53,6 +53,9 @@ impl Visits {
             [None, None]
         };
     }
+    pub fn game_limited(&self) -> bool {
+        self.adaptive && self.limits==2
+    }
     pub fn pace(&self, fps: f64) -> f64 {
         if !self.adaptive {
             return fps;

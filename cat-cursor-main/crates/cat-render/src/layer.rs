@@ -12,7 +12,7 @@ pub struct Layer {
     pub bgra: Vec<u8>,
 }
 
-mod reef;
+pub mod reef;
 impl Layer {
     pub fn school(&mut self,pos:(f32,f32),scale:f32,dpi:f32,screen:(i32,i32),time:f32,yaw:f32){
         self.reef(pos,scale,dpi,screen,time,yaw,14,0.);

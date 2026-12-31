@@ -43,6 +43,7 @@ pub enum Msg {
     Tabs(u64, Vec<crate::tabs::Tab>),
     StartupSaved(i32, bool, Result<(),String>),
     Activity(crate::activity::Report),
+    TaskList(Vec<os::procs::Task>),
     Key(os::keys::Key),
     Track(Option<os::media::Track>),
     Players(Vec<os::media::Player>),

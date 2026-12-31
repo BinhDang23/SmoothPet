@@ -215,7 +215,7 @@ fn next_frame(was: Option<(Instant, Duration)>, now: Instant, step: Duration) ->
 impl WinMacApp {
     #[cfg(windows)]
     fn extensions(&mut self, v: &serde_json::Value) {
-        self.variant = v["pet_variant"].as_u64().unwrap_or(0).min(21) as u8;
+        self.variant = v["pet_variant"].as_u64().unwrap_or(0).min(25) as u8;
         self.nest.configure(
             v["room_size"].as_u64().unwrap_or(80).clamp(50, 120) as u8,
             self.variant,
@@ -356,6 +356,13 @@ impl WinMacApp {
             #[cfg(windows)]
             if !matches!(input, GlobalInput::PointerMove { .. }) {
                 self.nest.input = true;
+                if let Some(renderer) = self.renderer.as_mut() {
+                    renderer.swim_input(input);
+                }
+                if self.world.show_cat && cat_render::layer::reef::marine(self.variant)
+                    && let GlobalInput::MouseDown(button) = input {
+                    self.audio.aquatic(button == cat_core::MouseButton::Right);
+                }
             }
             match input {
                 GlobalInput::PointerMove { x, y } => self.pointer_moved(x, y),
@@ -633,6 +640,8 @@ impl ApplicationHandler for WinMacApp {
                     let (width, height) = renderer.viewport_logical();
                     self.world.set_bounds(width, height);
                 }
+                #[cfg(windows)]
+                MOUSE_MOVED.set(false);
                 self.poll_platform_input();
                 #[cfg(windows)]
                 self.visits
@@ -664,6 +673,13 @@ impl ApplicationHandler for WinMacApp {
                             self.scale_factor,
                         ),
                         "visit" => self.visits.invite(),
+                        "reef-feed" | "reef-swirl" => {
+                            let button = if line=="reef-feed" {cat_core::MouseButton::Left} else {cat_core::MouseButton::Right};
+                            if let Some(renderer)=self.renderer.as_mut(){
+                                renderer.preview_swim(button);
+                            }
+                            self.visits.input(self.world.snapshot().cursor_pos,true);
+                        }
                         "room" => cmds.push(TrayCommand::TestRoom),
                         "groom" => cmds.push(TrayCommand::TestGroom),
                         "meow" => cmds.push(TrayCommand::Preview(cat_core::GlobalInput::Meow)),
@@ -982,7 +998,7 @@ impl ApplicationHandler for WinMacApp {
                         &snap,
                         now,
                         visiting
-                            || (matches!(self.variant,14|17..=21) && snap.show_cat && snap.has_cursor)
+                            || (cat_render::layer::reef::marine(self.variant) && snap.show_cat && snap.has_cursor)
                             || changed
                             || force
                             || reveal
@@ -1014,7 +1030,15 @@ impl ApplicationHandler for WinMacApp {
                         }
                     }
                     if self.replay.is_none() {
-                        self.audio.update(&snap, direction);
+                        if cat_render::layer::reef::marine(self.variant) {
+                            if !snap.show_cat || direction==Some(volume::Direction::Silent) {
+                                self.audio.quiet();
+                            } else if let Some(d)=direction {
+                                self.audio.aquatic(d==volume::Direction::Down);
+                            }
+                        } else {
+                            self.audio.update(&snap, direction);
+                        }
                     } else if self.frame_clock.last == Some(now) {
                         if crate::benchmark() {
                             // Time after the layered window commit, not the scheduling deadline.
@@ -1073,7 +1097,14 @@ impl ApplicationHandler for WinMacApp {
         let fps = if self.config.skin.low_power {
             fps.min(15.0)
         } else {
-            self.visits.pace(fps)
+            let active = !self.input_rx.is_empty()
+                || (self.world.show_cat && (self.frame_clock.idle_motion
+                    || MOUSE_MOVED.get()
+                    || self.renderer.as_ref().is_some_and(|r| r.swimming_gesture())));
+            let pace = self.visits.pace(fps).min(fps);
+            // Wake from an idle interval on a button edge, respecting the
+            // selected frame limit and the game cap.
+            if active && !self.visits.game_limited() { fps } else { pace }
         };
         let interval = Duration::from_secs_f64(1.0 / fps);
         let now = Instant::now();
@@ -1318,10 +1349,17 @@ mod windows_native {
             return;
         }
         let b = unsafe { data.data.mouse.Anonymous.Anonymous };
-        if let Some((x, y)) = query_cursor_physical() {
-            let _ = tx.send(GlobalInput::PointerMove { x, y });
+        // Only wake the clock. Even a high-polling mouse has one pending flag.
+        let movement = unsafe { data.data.mouse };
+        if movement.lLastX != 0 || movement.lLastY != 0 {
+            super::MOUSE_MOVED.set(true);
         }
+        // Motion alone is sampled once per frame. Preserve the position at
+        // each button edge so even a click between two frames hits correctly.
         if b.usButtonFlags & 0x0c3f != 0 {
+            if let Some((x, y)) = query_cursor_physical() {
+                let _ = tx.send(GlobalInput::PointerMove { x, y });
+            }
             dispatch(
                 tx,
                 buttons,
@@ -1790,7 +1828,10 @@ const ENABLE_SHORTCUT: bool = true;
 #[cfg(windows)]
 const SHORTCUT_ID: i32 = 0x50A1;
 #[cfg(windows)]
-thread_local! {static TOGGLE:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};}
+thread_local! {
+    static TOGGLE:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};
+    static MOUSE_MOVED:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};
+}
 #[cfg(windows)]
 struct Shortcut(bool);
 #[cfg(windows)]

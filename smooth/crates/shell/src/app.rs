@@ -231,6 +231,7 @@ pub struct App {
     drag_zones: crate::zones::Drag,
     pub sweep: Vec<(isize, u32)>,
     cursor: crate::cursor::Bridge,
+    task_scan_pending: bool,
     pub gfx: Rc<Gfx>,
     pub st: State,
     pub motion: Motion,
@@ -413,6 +414,7 @@ impl App {
         let mut a = App {
             sweep: vec![],
             cursor: Default::default(),
+            task_scan_pending: false,
             gfx,
             st,
             motion: Motion::default(),
@@ -566,6 +568,9 @@ impl App {
             let mut next = self.settle();
             if priority_boot && self.unpainted == 0 && !self.screens.is_empty() {
                 priority_boot = false;
+                // Startup priority ends with the first paint.
+                use windows::Win32::System::Threading::{SetPriorityClass, GetCurrentProcess, NORMAL_PRIORITY_CLASS};
+                unsafe { let _ = SetPriorityClass(GetCurrentProcess(), NORMAL_PRIORITY_CLASS); }
                 for (tick, ms) in [(Tick::Cursor, 1200), (Tick::Scan, 1900), (Tick::Weather, 2400), (Tick::Calendars, 3000), (Tick::Github, 3500), (Tick::Limits, 3900), (Tick::Agents, 4100)] {
                     self.later(tick, ms);
                 }
@@ -875,10 +880,12 @@ impl App {
             Tick::Tasks => {
                 let hub = What::Widget(smooth_core::config::Island::Pill);
                 if self.panel() == Some(&hub) && self.st.deck.0 == crate::views::hub::TASKS {
-                    if self.st.ending.is_none() {
-                        self.st.procs = smooth_platform::procs::list();
+                    if self.st.ending.is_none() && !self.task_scan_pending {
+                        let link = self.link.clone();
+                        self.task_scan_pending = std::thread::Builder::new().name("Pill tasks".into()).spawn(move || {
+                            link.send(Msg::TaskList(smooth_platform::procs::list()));
+                        }).is_ok();
                     }
-                    self.dirty |= topic::VIEW;
                     self.after(Tick::Tasks, 1500);
                 }
             }
@@ -1588,6 +1595,15 @@ impl App {
                 let wanted=old.map(|k|if k==parent{-1000-preferred as isize}else{k});
                 self.filter_switcher();
                 self.st.selected=self.st.switch.iter().position(|k|Some(*k)==wanted).unwrap_or(0);
+            }
+            Msg::TaskList(list) => {
+                self.task_scan_pending = false;
+                if st.deck.0 == crate::views::hub::TASKS && st.ending.is_none()
+                    && matches!(self.shown.panel.as_ref().map(|p| &p.what), Some(What::Widget(Island::Pill)))
+                    && list != st.procs {
+                    st.procs = list;
+                    self.dirty |= topic::VIEW;
+                }
             }
             Msg::Activity(report) => {
                 if st.cfg.studio.get("emotion", 1) != 0 {

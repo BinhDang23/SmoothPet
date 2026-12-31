@@ -181,7 +181,7 @@ impl Nest {
         let goose = s.coat == CatCoat::Goose;
         let y = screen.1 - 70. - w * if goose { 897. / 1752. } else { 418. / 626. };
         self.pond = goose.then_some(((x, y), w));
-        let water = matches!(self.variant,14|17..=21);
+        let water = cat_render::layer::reef::marine(self.variant);
         let result = self.step(s, scale, now, || {
             if cat {
                 (w >= 100.).then_some(Slot {
@@ -303,6 +303,15 @@ impl Nest {
             s.action_progress = 0.36 * t / wake;
         } else if rest < 0. {
             walk(s, a.from, a.dest.at, u, t - wake);
+        } else if cat_render::layer::reef::marine(self.variant) {
+            // The same position is used for rendering and for the return trip.
+            self.arrived = true;
+            let u = rest * 0.72;
+            let w = a.dest.scale * 626.;
+            s.cat_pos = (a.dest.at.0 + w * 0.247 * u.sin(),
+                         a.dest.at.1 + w * 0.094 * (1.8 * u).sin());
+            s.action = Sleep;
+            s.anim_time = rest;
         } else if !preview && rest >= 10. {
             self.arrived = true;
             s.cat_pos = a.dest.at;
