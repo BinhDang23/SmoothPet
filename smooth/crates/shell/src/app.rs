@@ -1577,6 +1577,18 @@ impl App {
                 }
                 self.dirty |= topic::VIEW;
             }
+            Msg::Tabs(token,tabs) => {
+                if token!=st.tab_token || self.switch_all.is_empty(){return}
+                let Some(parent)=tabs.first().map(|x|x.parent) else{return};
+                let Some(pos)=self.switch_all.iter().position(|x|*x==parent) else{return};
+                let old=st.switch.get(st.selected).copied();
+                let preferred=tabs.iter().find(|t|t.selected).unwrap_or(&tabs[0]).index;
+                let keys:Vec<_>=tabs.into_iter().map(|t|{let k= -1000-t.index as isize;st.tab_targets.insert(k,t);k}).collect();
+                self.switch_all.splice(pos..=pos,keys);
+                let wanted=old.map(|k|if k==parent{-1000-preferred as isize}else{k});
+                self.filter_switcher();
+                self.st.selected=self.st.switch.iter().position(|k|Some(*k)==wanted).unwrap_or(0);
+            }
             Msg::Activity(report) => {
                 if st.cfg.studio.get("emotion", 1) != 0 {
                     if let Some(ok) = report.build_exit {

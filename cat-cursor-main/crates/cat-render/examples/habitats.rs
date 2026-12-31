@@ -14,7 +14,7 @@ fn main() {
     state.show_dot = false;
     let mut room = Room::default();
     let mut cpu = CpuCat::new(SkinSource::ProceduralVector);
-    for (habitat, path) in [(1, "kennel.png"), (1, "puppies.png"), (2, "aquarium.png")] {
+    for (habitat, path) in [(1, "kennel.png"), (1, "puppies.png"), (2, "aquarium.png"), (2,"marine.png")] {
         room.habitat = habitat;
         let bg = room.draw(0, 0, 626, 1.);
         if habitat == 1 {
@@ -31,6 +31,12 @@ fn main() {
                 state.yaw = yaw;
                 let pet = cpu.draw(&state, &DotStyle::default(), 1.45, 1., (626, 418));
                 paint_cat(bg, pet, None);
+            }
+        } else if path=="marine.png" {
+            for (j,id) in [14,17,18,19,20,21].into_iter().enumerate(){
+                let mut layer=Layer::default();
+                layer.reef((110.+(j%3) as f32*199.,110.+(j/3) as f32*179.),if j==0{1.42}else{1.8},1.,(626,418),1.23,0.,id,0.);
+                paint_cat(bg,&layer,None);
             }
         } else {
             let mut fish = Layer::default();

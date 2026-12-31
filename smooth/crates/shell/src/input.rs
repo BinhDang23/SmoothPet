@@ -323,7 +323,7 @@ impl App {
         }
         win::text_cursor(spot.as_ref().is_some_and(|s| s.role == Role::Field));
         // Pointing chooses in the switcher only after the cursor has moved.
-        if let (Some(What::Switcher), Some(Act::Window(w))) = (self.panel(), spot.as_ref().map(|s| &s.act)) {
+        if let (Some(What::Switcher), Some(Act::Window(w) | Act::TabTarget(w))) = (self.panel(), spot.as_ref().map(|s| &s.act)) {
             if self.switch_cursor.is_none() {
                 if let Some(i) = self.st.switch.iter().position(|x| x == w).filter(|i| *i != self.st.selected) {
                     self.st.selected = i;
@@ -1472,10 +1472,25 @@ impl App {
                 self.volume_shown();
             }
             Key::Switch(back) => {
-                if self.st.switch.is_empty() {
+                if self.switch_all.is_empty() {
                     self.windows();
                     let stacked: Vec<isize> = self.st.wins.iter().map(|w| w.hwnd).collect();
                     self.switch_all = smooth_core::tasks::by_use(&stacked, &self.recent);
+                    match self.st.cfg.studio.get("switch_mode",0) {
+                        1=>{
+                            let windows=self.switch_all.iter().filter_map(|h|{
+                                let w=self.st.wins.iter().find(|w|w.hwnd==*h)?;
+                                (w.pid!=std::process::id()).then_some((*h,w.pid))
+                            }).collect();
+                            self.st.tab_token=crate::tabs::scan(self.link.clone(),windows);
+                        }
+                        2=>{
+                            let mut seen=std::collections::HashSet::new();
+                            let st=&self.st;
+                            self.switch_all.retain(|h|st.owner.get(h).filter(|id|!id.is_empty()).is_none_or(|id|seen.insert(id.clone())));
+                        }
+                        _=>{}
+                    }
                     self.st.switch = self.switch_all.clone();
                     self.st.selected = 0;
                     self.st.drafts.remove(&Field::Filter);
@@ -1488,7 +1503,9 @@ impl App {
             Key::SwitchKey(k) => self.switch_key(VIRTUAL_KEY(k)),
             Key::SwitchDone => {
                 let to = self.st.switch.get(self.st.selected).copied();
+                let target=to.and_then(|h|self.st.tab_targets.get(&h).cloned());
                 self.end_switch(to.is_none());
+                if let Some(t)=target{t.activate();return}
                 if let Some(h) = to {
                     wins::activate(h);
                 }
@@ -1541,6 +1558,9 @@ impl App {
     pub fn clear_switch(&mut self) {
         self.cancel(Tick::Switcher);
         keys::SWITCHING.store(false, Relaxed);
+        crate::tabs::cancel();
+        self.st.tab_token=0;
+        self.st.tab_targets.clear();
         self.st.switch.clear();
         self.switch_all.clear();
     }
@@ -1553,6 +1573,7 @@ impl App {
             VK_UP | VK_DOWN => return self.go_switcher(if k == VK_UP { -1.0 } else { 1.0 }),
             VK_DELETE => {
                 if let Some(h) = self.st.switch.get(self.st.selected).copied() {
+                    if self.st.tab_targets.contains_key(&h){return}
                     wins::close(h);
                     self.st.wins.retain(|x| x.hwnd != h);
                     self.st.switch.retain(|x| *x != h);
@@ -1582,6 +1603,7 @@ impl App {
     }
     /// One row up or down.
     fn go_switcher(&mut self, dy: f32) {
+        if self.st.switch.len()>12 && !self.st.tab_targets.is_empty(){return self.choose(if dy>0.{2}else{-2})}
         let Some((n, slot)) = self.front() else { return };
         let Some(s) = self.screens[n].surface(slot) else { return };
         let Some(here) = s.page.out.spots.get(self.st.selected).map(|s| s.r) else { return };
@@ -1594,12 +1616,16 @@ impl App {
             self.dirty |= topic::VIEW;
         }
     }
-    fn filter_switcher(&mut self) {
+    pub fn filter_switcher(&mut self) {
         use smooth_core::search::{other_layout, score, score_exact};
         let q = self.st.draft(Field::Filter).trim().to_string();
         let other = other_layout(&q);
         let st = &self.st;
         let fits = |h: &isize| {
+            if let Some(t)=st.tab_targets.get(h){
+                let app=st.owner.get(&t.parent).map(|o|st.app_name(o)).unwrap_or_default();
+                return q.is_empty()||score(&q,&app).or(score_exact(&q,&t.title)).is_some();
+            }
             let Some(w) = st.wins.iter().find(|w| w.hwnd == *h) else { return false };
             let app = st.owner.get(h).map(|o| st.app_name(o)).unwrap_or_default();
             let mistaken = |o: &str| score_exact(o, &app).or(score_exact(o, &w.title)).is_some();

@@ -181,7 +181,7 @@ impl Nest {
         let goose = s.coat == CatCoat::Goose;
         let y = screen.1 - 70. - w * if goose { 897. / 1752. } else { 418. / 626. };
         self.pond = goose.then_some(((x, y), w));
-        let water = self.variant == 14;
+        let water = matches!(self.variant,14|17..=21);
         let result = self.step(s, scale, now, || {
             if cat {
                 (w >= 100.).then_some(Slot {

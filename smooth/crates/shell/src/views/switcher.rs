@@ -36,6 +36,7 @@ fn cell(i: usize, n: usize, cols: usize) -> (f32, f32) {
 
 pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
     let n = st.switch.len();
+    if n>12 && !st.tab_targets.is_empty(){return ((ctx.w*0.82).min(1080.),(ctx.h*0.84).min(608.))}
     let filter = if st.draft(Field::Filter).is_empty() { 0.0 } else { 40.0 };
     if n == 0 {
         return (380.0, 130.0 + filter);
@@ -56,10 +57,37 @@ pub fn draw(ui: &mut Ui) {
     if st.switch.is_empty() {
         return ui.empty(a, g::WINDOW, tr("No windows"), if st.draft(Field::Filter).is_empty() { "" } else { tr("Nothing matches") });
     }
+    if st.switch.len()>12 && !st.tab_targets.is_empty(){
+        let page=st.selected/12;
+        let top=a.cut_top(30.);
+        ui.center(&format!("{} / {}    ·    {}   ·   Tab →",page+1,st.switch.len().div_ceil(12),st.switch.len()),top,13.,600,c.dim);
+        let height=a.h/6.;
+        for (i,k) in st.switch.iter().enumerate().skip(page*12).take(12){
+            let tab=st.tab_targets.get(k);
+            let parent=tab.map_or(*k,|t|t.parent);
+            let Some(win)=st.wins.iter().find(|w|w.hwnd==parent) else{continue};
+            let title=tab.map_or(&win.title,|t|&t.title);
+            let id=st.owner.get(&parent).cloned().unwrap_or_default();
+            let r=rect(a.x+(i%2) as f32*a.w/2.,a.y+(i%12/2) as f32*height,a.w/2.,height).inset(4.,4.);
+            let on=i==st.selected;
+            ui.p.fill(r,12.,c.card);
+            if on {ui.out.ring=Some((r,12.));}
+            let action=if tab.is_some(){Act::TabTarget(*k)}else{Act::Window(parent)};
+            ui.spot(r,title,12.,action).role=Role::Radio(on);
+            let mut row=r.inset(12.,0.);
+            ui.picture(&IconRef::App(id),row.cut_left(32.).center(22.,22.));
+            ui.text(title,row,13.,500,c.text);
+        }
+        return
+    }
     let (cols, w, h) = grid(st.switch.len(), ui.ctx);
     let left = a.cx() - cols as f32 * w / 2.0;
     for (i, hwnd) in st.switch.iter().enumerate() {
-        let Some(win) = st.wins.iter().find(|x| x.hwnd == *hwnd) else { continue };
+        let tab=st.tab_targets.get(hwnd);
+        let parent=tab.map_or(*hwnd,|t|t.parent);
+        let Some(win) = st.wins.iter().find(|x| x.hwnd == parent) else { continue };
+        let title=tab.map_or(&win.title,|t|&t.title);
+        let hwnd=&parent;
         let id = st.owner.get(hwnd).cloned().unwrap_or_default();
         let (x, y) = cell(i, st.switch.len(), cols);
         let r = rect(left + x * w, a.y + y * h, w, h).inset(4.0, 4.0);
@@ -67,7 +95,7 @@ pub fn draw(ui: &mut Ui) {
         if on {
             ui.out.ring = Some((r, 16.0));
         }
-        let s = ui.spot(r, &win.title, 16.0, Act::Window(*hwnd));
+        let s = ui.spot(r,title,16.,tab.map_or(Act::Window(*hwnd),|t|Act::TabTarget(-1000-t.index as isize)));
         s.role = Role::Radio(on);
         s.glow = None;
         let mut t = rect(r.x + 10.0, r.y + 5.0, r.w - 14.0, 22.0);
@@ -76,9 +104,14 @@ pub fn draw(ui: &mut Ui) {
         if i < 9 {
             ui.center(&(i + 1).to_string(), t.cut_right(18.0), 11.0, 600, c.faint);
         }
-        ui.text(&win.title, t, 12.0, if on { 600 } else { 400 }, if on { c.text } else { c.dim });
+        ui.text(title, t, 12.0, if on { 600 } else { 400 }, if on { c.text } else { c.dim });
         let shot = rect(r.x + 7.0, r.y + 30.0, r.w - 14.0, r.h - 37.0);
         ui.p.fill(shot, 11.0, c.card);
+        if tab.is_some_and(|t|!t.selected) {
+            ui.picture(&IconRef::App(id.clone()),shot.center(38.,38.));
+            ui.center(&st.app_name(&id),rect(shot.x,shot.cy()+21.,shot.w,20.),12.,500,c.dim);
+            continue
+        }
         if win.minimized {
             // The window manager keeps the last picture of it, which covers this. One that was never open has none.
             ui.picture(&IconRef::App(id), shot.center(48.0, 48.0));

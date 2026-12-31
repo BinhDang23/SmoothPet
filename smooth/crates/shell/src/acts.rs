@@ -202,6 +202,11 @@ impl App {
                     self.say(tr("Windows did not allow it"), "");
                 }
             }
+            Act::TabTarget(key) => {
+                let tab=self.st.tab_targets.get(&key).cloned();
+                self.close(false);
+                if let Some(t)=tab {t.activate();}
+            }
             Act::Window(h) => {
                 self.close(false);
                 wins::activate(h);

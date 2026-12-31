@@ -42,7 +42,7 @@ Thả tệp lên Pill để lát nữa kéo sang cửa sổ khác, hoặc nhấp
   </picture>
 </p>
 
-Vào **Thú cưng → Pet Party** và chọn một, hai hoặc ba con. Phối 22 ngoại hình với 16 phông nền. Thử cảnh hồ trăng với nét vẽ Smooth, đổi sang Pixel hoặc bật **Pet Weather** để cảnh thay đổi theo địa điểm bạn đặt trong Thời tiết và tài khoản.
+Vào **Thú cưng → Pet Party** và chọn một, hai hoặc ba con. Phối 22 ngoại hình với 16 phông nền. Thử cảnh hồ trăng với nét vẽ Smooth, đổi sang Pixel hoặc bật **Pet Weather** để cảnh thay đổi theo địa điểm bạn đặt trong Thời tiết và tài khoản. Thời tiết trên đảo mặc định tắt với cấu hình mới.
 
 Nhấp vào phần đảo của từng con. Khi có ba con, mỗi con nhận thao tác trên một phần ba chiều dài đảo.
 
@@ -63,9 +63,9 @@ Với ba con, hãy thử chiều dài 280 px. Bật bong bóng lời thoại r�
 <details>
 <summary><b>🐕　PetCursor　·　Phòng chó, hồ cá và đồ chơi</b></summary>
 
-Bật **Cài đặt PetCursor → Bật PetCursor** rồi chọn một trong 17 nhân vật, từ Corgi, thỏ đến đàn năm chú cá. Kéo rồi thả một trong chín loại bóng. Bi lăn xa hơn, còn bóng cao su nảy cao hơn.
+Bật **Cài đặt PetCursor → Bật PetCursor** rồi chọn một trong 22 tùy chọn. Coral Reef có rùa biển, sứa, bạch tuộc, cá đuối và cá nóc. Chọn cả nhóm hoặc từng con. Nhấp trái để bơi tới, nhấp phải để tỏa ra kèm sóng hồng. Kéo rồi thả một trong chín loại bóng. Bi lăn xa hơn, còn bóng cao su nảy cao hơn.
 
-<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Phòng chó minh họa ba giống chó"> <img src="docs/images/aquarium.png" width="49%" alt="Năm chú cá trong bể"></p>
+<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Phòng chó minh họa ba giống chó"> <img src="docs/images/aquarium.png" width="49%" alt="Năm sinh vật biển trong hồ Coral Reef"></p>
 
 Hình phòng chó minh họa ba giống để bạn so sánh. Mỗi lần PetCursor hiển thị một thú hoặc một đàn cá. Chọn **Preview → Test room** để xem phòng trong 15 giây và kéo thanh chỉnh kích thước.
 
@@ -128,6 +128,8 @@ Nhấp mũi tên cạnh thanh âm lượng để chỉnh từng ứng dụng. Ch
 
 Mở **Cài đặt → Hạn mức AI → Kiểu hiển thị**. Chọn nguồn khả dụng như Codex, Claude Code hoặc T3 Code, hoặc dùng tệp JSON hay nguồn HTTPS. Mỗi tài khoản có thời điểm đặt lại riêng. Các hình dưới đây dùng dữ liệu minh họa.
 
+**Trên thanh → Chỉ vòng** hiện một cặp vòng cho từng tài khoản. Vòng ngoài là ngày hoặc phiên khi thiếu hạn mức ngày. Vòng trong là tuần. Trắng khi còn đầy, vàng khi còn một nửa và đỏ khi còn tối đa 12%. Rê chuột để xem số liệu.
+
 | Vòng kép | Cục pin |
 | :---: | :---: |
 | ![Session and week](docs/images/limits-rings.png) | ![Twenty cells per limit](docs/images/limits-cells.png) |
@@ -151,7 +153,7 @@ Khi dùng chế độ thường, chọn nhóm phím muốn bật trong **Cài đ
 | --- | --- |
 | <kbd>Win</kbd> | Tìm ứng dụng, tệp, tính toán hoặc gõ `timer 10` |
 | <kbd>Win</kbd> + <kbd>1</kbd> … <kbd>9</kbd> | Chuyển ứng dụng đã ghim. Giữ thêm Shift để mở cửa sổ mới |
-| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Chuyển cửa sổ và gõ để lọc |
+| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Vào Phím tắt chọn Cửa sổ, Tất cả tab hoặc Ứng dụng. Giữ Alt để nạp tab rồi gõ để lọc. App không chia sẻ tab vẫn hiện theo cửa sổ. |
 | <kbd>Win</kbd> + <kbd>A</kbd> / <kbd>N</kbd> / <kbd>B</kbd> | Cài đặt nhanh / thông báo / khay hệ thống |
 | <kbd>Win</kbd> + <kbd>V</kbd> | Tìm trong lịch sử sao chép khi đã bật |
 | <kbd>Win</kbd> + <kbd>Ctrl</kbd> + <kbd>V</kbd> | Đầu ra âm thanh và bộ trộn |
@@ -171,7 +173,7 @@ Thoát bằng **Cài đặt → Giới thiệu → Thoát**. Nếu cần khôi p
 .\smooth.exe --restore
 ```
 
-Khi nâng cấp, hãy dùng bản phát hành của SmoothPet. Trình cập nhật Smooth gốc trong mục Giới thiệu có thể thay thế bản tùy chỉnh này.
+Giới thiệu kiểm tra `SmoothPet_Setup.exe` trên GitHub Releases của SmoothPet. Sao lưu cài đặt và lưu công việc trước khi xác nhận cài.
 
 ### Dữ liệu và quyền riêng tư
 

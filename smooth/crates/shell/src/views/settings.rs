@@ -799,6 +799,9 @@ fn keys(l: &mut List) {
     l.section(tr("Taken over from Windows"));
     l.toggle(tr("Windows key"), tr("Start, Win+1–9, Win+A, Win+N, Win+B, Win+S"), cfg.general.win_key, |c| c.general.win_key ^= true);
     l.toggle("Alt+Tab", tr("Live window switcher; type to filter, Del closes"), cfg.general.alt_tab, |c| c.general.alt_tab ^= true);
+    let vi=smooth_core::i18n::language_code()=="vi";
+    options(l,if vi{"Chế độ Alt+Tab"}else{"Alt+Tab mode"},"switch_mode",0,if vi{&["Cửa sổ","Tất cả tab","Ứng dụng"]}else{&["Windows","All tabs","Apps"]});
+    l.note(guide::lang("Hold Alt to load accessible tabs. Apps shows the last window of each app. Tabs that Windows cannot read stay grouped by window.","Giữ Alt để nạp các tab Windows đọc được. Ứng dụng chỉ hiện cửa sổ gần nhất của mỗi app. Các tab không được chia sẻ vẫn gộp theo cửa sổ."));
     l.toggle(tr("Volume keys"), tr("The pill shows the volume instead of the Windows bubble"), cfg.general.media_keys, |c| c.general.media_keys ^= true);
     l.toggle("Win+V", if cfg.feeds.clipboard { tr("What you copied, with pictures and a search") } else { tr("Needs “Remember what I copy”, under Privacy") }, cfg.general.clips_key, |c| {
         c.general.clips_key ^= true
@@ -886,8 +889,9 @@ fn ai(l: &mut List) {
         tr("A click always shows everything"),
         picks!(cfg.ai.detail, ai.detail; tr("Only rings") => Detail::Rings, tr("Numbers") => Detail::Numbers, tr("Names too") => Detail::Names),
     );
-    l.pick(tr("Numbers and rings show"), "", picks!(cfg.ai.count, ai.count; tr("What is left") => Count::Left, tr("What is used") => Count::Used));
-    l.pick(tr("Which limit"), "", picks!(cfg.ai.number, ai.number; tr("The most used") => Number::Fullest, tr("Session") => Number::Session, tr("Week") => Number::Week));
+    l.note(guide::lang("Only rings · Outside: day or session. Inside: week. White means full, gold half, red low. A dim track means unavailable.","Chỉ vòng · Ngoài là ngày hoặc phiên, trong là tuần. Trắng khi đầy, vàng khi còn nửa, đỏ khi gần hết. Vòng mờ khi thiếu dữ liệu."));
+    if cfg.ai.detail!=Detail::Rings { l.pick(tr("Numbers and rings show"), "", picks!(cfg.ai.count, ai.count; tr("What is left") => Count::Left, tr("What is used") => Count::Used));
+    l.pick(tr("Which limit"), "", picks!(cfg.ai.number, ai.number; tr("The most used") => Number::Fullest, tr("Session") => Number::Session, tr("Week") => Number::Week)); }
     let on = cfg.bar.zone(Island::Ai).is_some();
     let sub = l.room(Island::Ai);
     l.switch(tr("Show this island"), sub, on, Act::Set(Rc::new(move |c| c.bar.put(Island::Ai, (!on).then_some(Zone::Middle)))));
@@ -959,7 +963,7 @@ fn about(l: &mut List) {
         (Stage::Rest, None) => l.button(&title, "", tr("Look for a new one"), Act::LookForUpdate),
     }
     l.toggle(tr("Look for new versions"), tr("Asks GitHub a few times a day; nothing is installed by itself"), cfg.general.updates, |c| c.general.updates ^= true);
-    l.note(guide::lang("Updates replace smooth.exe only. For PetCursor, download the complete Windows ZIP from Releases.", "Trình cập nhật chỉ thay smooth.exe. Để cập nhật cả PetCursor, tải gói ZIP Windows từ mục Releases."));
+    l.note(guide::lang("Updates use SmoothPet_Setup.exe for both applications.", "Bản cập nhật dùng SmoothPet_Setup.exe để cài cả hai ứng dụng."));
     l.note(tr("Free software under the GPL 3.0 licence. An independent project, not connected with Microsoft."));
     l.button(tr("Quit"), tr("The Windows taskbar comes back at once"), tr("Quit"), Act::Quit);
 }
@@ -1164,7 +1168,7 @@ fn pet_page(l: &mut List) {
         switch(l, "Moon coat", "Unlocked at 90 XP", "moon_coat", false);
     }
     l.note(if vi { "30 XP · khăn   60 XP · sao và nhảy đôi (5 lần nhấp)   90 XP · lông trăng" } else { "30 XP · scarf   60 XP · star and five-click jump   90 XP · Moon coat" });
-    switch(l, "Pet Weather", "Use current local weather for the island", "pet_weather", true);
+    switch(l, "Pet Weather", "Use current local weather for the island", "pet_weather", false);
     switch(l, "Pet Emotion", "Dance with media and react to battery and build results", "emotion", true);
     l.section("Pet Party");
     options(l, "Pets on the island", "party", 0, &["Solo", "Duo", "Trio"]);
@@ -1253,7 +1257,7 @@ fn cursor_page(l: &mut List) {
         "Character",
         "coat",
         0,
-        &["Black", "Orange", "Tuxedo", "Calico", "Siamese", "White", "Maine Coon", "Dog", "Hamster", "Rabbit", "Goose", "Corgi", "Dalmatian", "Husky", "Fish School", "Beagle", "Samoyed"],
+        &["Black", "Orange", "Tuxedo", "Calico", "Siamese", "White", "Maine Coon", "Dog", "Hamster", "Rabbit", "Goose", "Corgi", "Dalmatian", "Husky", "Coral Reef", "Beagle", "Samoyed", "Sea Turtle", "Jellyfish", "Octopus", "Manta Ray", "Pufferfish"],
     );
     amount(l, "Size (%)", "scale", 100, 35, 300);
     options(l, "Language", "language", 0, &["EN", "日本語", "中文", "Auto"]);

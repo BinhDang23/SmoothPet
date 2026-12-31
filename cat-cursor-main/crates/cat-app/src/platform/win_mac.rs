@@ -215,7 +215,7 @@ fn next_frame(was: Option<(Instant, Duration)>, now: Instant, step: Duration) ->
 impl WinMacApp {
     #[cfg(windows)]
     fn extensions(&mut self, v: &serde_json::Value) {
-        self.variant = v["pet_variant"].as_u64().unwrap_or(0).min(16) as u8;
+        self.variant = v["pet_variant"].as_u64().unwrap_or(0).min(21) as u8;
         self.nest.configure(
             v["room_size"].as_u64().unwrap_or(80).clamp(50, 120) as u8,
             self.variant,
@@ -982,7 +982,7 @@ impl ApplicationHandler for WinMacApp {
                         &snap,
                         now,
                         visiting
-                            || (self.variant == 14 && snap.show_cat && snap.has_cursor)
+                            || (matches!(self.variant,14|17..=21) && snap.show_cat && snap.has_cursor)
                             || changed
                             || force
                             || reveal

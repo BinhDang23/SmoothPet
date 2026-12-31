@@ -1,11 +1,11 @@
-# Biên dịch SmoothPet V5.3.1 trên Windows x64
+# Biên dịch SmoothPet V5.4.0 trên Windows x64
 
-Thư mục gốc gồm hai workspace Rust, mã nguồn công cụ C# và tài liệu tiếng Việt. Dùng README.md để chạy ứng dụng và TODO.md để xem tình trạng kiểm thử. Giữ nguyên các giấy phép của hai dự án. UPSTREAM.md và UPSTREAM.txt là tài liệu từ dự án gốc.
+Thư mục gốc gồm hai workspace Rust, mã nguồn công cụ C# và tài liệu tiếng Việt. Dùng README.vi.md để xem cách sử dụng. Giữ nguyên các giấy phép đi kèm.
 
 ## Biên dịch
 
 1. Cài Rust stable x64 với Cargo và công cụ liên kết. Có thể dùng Visual Studio C++ Build Tools kèm Windows SDK với MSVC hoặc MinGW-w64 x64 có gcc và windres trong PATH với GNU. Công cụ C# dùng trình biên dịch .NET Framework 4.x 64-bit có sẵn trên nhiều máy Windows 10/11. Cần thư viện .NET Framework 4.5 trở lên. Giữ nguyên hai tệp Cargo.lock. Lần đầu Cargo cần kết nối để lấy các thư viện còn thiếu.
-2. Từ thư mục này chạy .\Build-V5.3.3.cmd trong PowerShell. File .exe cùng các tài liệu và giấy phép được chép vào dist. Nếu dùng MinGW có chèn manifest mặc định, kiểm tra tài nguyên manifest khi thay đổi bộ công cụ. Smooth đã khai báo manifest riêng. Máy build dùng Rust 1.101.0 x86_64-pc-windows-gnu và MinGW-w64. Biến môi trường cấu hình release được đặt trong script.
+2. Từ thư mục này chạy .\Build.cmd trong PowerShell. File .exe cùng các tài liệu và giấy phép được chép vào dist. Nếu dùng MinGW có chèn manifest mặc định, kiểm tra tài nguyên manifest khi thay đổi bộ công cụ. Smooth đã khai báo manifest riêng. Máy build dùng Rust 1.101.0 x86_64-pc-windows-gnu và MinGW-w64. Biến môi trường cấu hình release được đặt trong script.
 3. Thoát bản cũ rồi chạy .\dist\smooth.exe --try để kiểm tra ở chế độ song song với thanh Windows. Thoát bằng .\dist\smooth.exe --quit. Kiểm tra tên phiên bản qua .\dist\smooth.exe --version và .\dist\PetCursor.exe --smooth-info.
 
 ## Kiểm thử
@@ -30,10 +30,13 @@ Thư mục gốc gồm hai workspace Rust, mã nguồn công cụ C# và tài li
 
 ## Đo ngoài màn hình
 
-Trong PowerShell tại thư mục gốc sau khi biên dịch, chạy lần lượt với Python 3 trên Windows x64.
+Chạy từ thư mục gốc trong PowerShell.
 
-    python -X utf8 checks/probe53.py dist
-    python -X utf8 checks/room53.py dist
-    python -X utf8 checks/toys53.py dist
+    cargo test --locked --release --manifest-path smooth/Cargo.toml -p smooth-shell -p smooth-core
+    cargo test --locked --release --manifest-path cat-cursor-main/Cargo.toml -p cat-render -p cat-core -p cat-app --features eco
 
-Các bài thử dùng --smooth-bench để mô phỏng con trỏ và đặt cửa sổ lớp ngoài màn hình. Kiểm tra kích thước phòng giả định màn hình chính đủ lớn để không bị thu nhỏ tự động. Tạo ảnh phòng bằng cargo run --manifest-path cat-cursor-main/Cargo.toml --release --locked -p cat-render --example habitats trong thư mục dành riêng cho ảnh. Ví dụ này tạo ba ảnh PNG trong thư mục hiện tại.
+## Tạo bộ cài
+
+Sau khi Build.cmd hoàn tất, mở installer/SmoothPet-Setup.iss trong Inno Setup rồi chọn Compile. Script đọc thư mục dist cạnh installer. Khi dùng riêng script và BeforeInstall-Note.txt, giải nén gói win64 cạnh script để có SmoothPet-V5.4.0-win64/SmoothPet/smooth.exe hoặc SmoothPet/smooth.exe.
+
+Đăng tệp SmoothPet_Setup.exe kèm ZIP của phiên bản tương ứng để trình cập nhật trong bản này nhận diện được bộ cài.

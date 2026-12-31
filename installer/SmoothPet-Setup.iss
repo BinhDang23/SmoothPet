@@ -1,13 +1,25 @@
+﻿; =====================================================================
+; SmoothPet V5.4.0 — Inno Setup Installer Script
+; Hỗ trợ cài mới lẫn tự động cập nhật ngầm (/VERYSILENT /DIR=...)
+; =====================================================================
+
 #define MyAppName "SmoothPet"
-#define MyAppVersion "5.3.3"
+#define MyAppVersion "5.4.0"
 #define MyAppExeName "smooth.exe"
 #define MyPetExeName "PetCursor.exe"
-#define SourceDir "SmoothPet-V5.3.3"
+#if FileExists(SourcePath + "SmoothPet-V5.4.0-win64\SmoothPet\smooth.exe")
+  #define SourceDir "SmoothPet-V5.4.0-win64\SmoothPet"
+#elif FileExists(SourcePath + "..\dist\smooth.exe")
+  #define SourceDir "..\dist"
+#else
+  #define SourceDir "SmoothPet"
+#endif
 
 [Setup]
 AppId={{8F4E2D1A-6B9C-4A3E-9D7F-2C5B8E1A4D60}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoVersion={#MyAppVersion}.0
 AppPublisher=SmoothPet Contributors
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
@@ -39,6 +51,7 @@ english.CreatePetCursorStartIcon=Add &PetCursor to Start Menu (separate app)
 english.LaunchSmoothAfter=Launch &Smooth after finishing setup
 
 [Tasks]
+; Không dùng Flags: checkedonce để cả 4 ô luôn mặc định tích sẵn
 Name: "desktopicon"; Description: "{cm:CreateSmoothDesktopIcon}"; GroupDescription: "{cm:DesktopGroup}"
 Name: "petdesktopicon"; Description: "{cm:CreatePetCursorDesktopIcon}"; GroupDescription: "{cm:DesktopGroup}"
 Name: "startsmoothicon"; Description: "{cm:CreateSmoothStartIcon}"; GroupDescription: "{cm:StartMenuGroup}"
@@ -49,18 +62,26 @@ Source: "{#SourceDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\{#MyPetExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\PetCursor-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\PetCursor-Manager.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\README*.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
+; Start Menu (theo lựa chọn của người dùng)
 Name: "{group}\Smooth"; Filename: "{app}\{#MyAppExeName}"; Tasks: startsmoothicon
 Name: "{group}\PetCursor (Standalone)"; Filename: "{app}\{#MyPetExeName}"; Tasks: startpeticon
 Name: "{group}\Open SmoothPet Folder (includes PetCursor)"; Filename: "{app}"
 Name: "{group}\Uninstall SmoothPet"; Filename: "{uninstallexe}"
 
+; Desktop (theo lựa chọn của người dùng)
 Name: "{autodesktop}\Smooth"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 Name: "{autodesktop}\PetCursor"; Filename: "{app}\{#MyPetExeName}"; Tasks: petdesktopicon
 
 [Run]
+; Khi cài thường: hiện checkbox mở Smooth sau khi xong
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchSmoothAfter}"; Flags: nowait postinstall skipifsilent
+; Khi tự động cập nhật ngầm (/VERYSILENT): tự khởi động lại Smooth ngay sau khi ghi đè xong
+Filename: "{app}\{#MyAppExeName}"; Flags: nowait skipifnotsilent
 
 [UninstallRun]
 Filename: "{app}\{#MyAppExeName}"; Parameters: "--quit"; Flags: runhidden skipifdoesntexist; RunOnceId: "QuitSmooth"

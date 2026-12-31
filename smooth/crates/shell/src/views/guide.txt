@@ -40,6 +40,7 @@ Drag Length between 128 and 440 px. Start at 280 px for three pets. If another i
 Select a coat and compare Smooth with Pixel. Open Pet Party and choose Solo, Duo or Trio.|Chọn ngoại hình rồi thử nét Smooth và Pixel. Mở Nhóm thú, chọn Solo, Duo hoặc Trio tương ứng một, hai hoặc ba thú.
 Choose the second and third pets in the rows that appear. Click the part of the island occupied by the pet you want.|Chọn thú thứ hai và thứ ba ở các dòng vừa xuất hiện. Nhấp vào vùng của đúng con bạn muốn tương tác.
 Pick a background under Scenery. Adjust walk speed and sleep delay. To follow real weather, select a town in Weather and accounts and enable Pet Weather.|Chọn phông nền trong Khung cảnh. Chỉnh tốc độ đi và thời gian chờ ngủ. Để cảnh theo thời tiết thật, chọn thành phố ở Thời tiết và tài khoản rồi bật Thời tiết trên đảo.
+Pet Weather starts off for new profiles. Turn it off to keep your chosen scene. Existing choices are preserved.|Thời tiết trên đảo mặc định tắt với cấu hình mới. Tắt để giữ phông nền đã chọn. Lựa chọn lưu từ bản trước vẫn được ưu tiên.
 
 XP, tricks and outfits|XP, trò chơi và phụ kiện
 Click a pet once to pet it or twice in quick succession to feed it. Wait for its response before the next sequence.|Nhấp một lần để vuốt ve hoặc hai lần nhanh để cho ăn. Đợi thú phản ứng trước khi bắt đầu lượt khác.
@@ -56,7 +57,8 @@ Enable Interactive Pet World. With Pet Island visible, press Visit to invite you
 For smoother motion turn Low power off and set Frame limit to 60. Low power caps the animation at 15 FPS.|Muốn chuyển động mượt hơn, tắt Tiết kiệm pin và đặt Giới hạn khung hình thành 60. Tiết kiệm pin giới hạn ở 15 FPS.
 
 Room, pond and ball|Kích thước phòng và bóng
-Choose a cat, dog, goose or Fish School. Rabbit and Hamster do not offer the room preview.|Chọn mèo, chó, ngỗng hoặc đàn cá. Thỏ và hamster không có nút xem thử phòng.
+Choose Coral Reef for the whole group, or Sea Turtle, Jellyfish, Octopus, Manta Ray or Pufferfish for one animal. Cats, dogs and geese also have rooms.|Chọn Coral Reef để xem cả nhóm. Muốn nuôi riêng, chọn Sea Turtle (rùa biển), Jellyfish (sứa), Octopus (bạch tuộc), Manta Ray (cá đuối) hoặc Pufferfish (cá nóc). Mèo, chó và ngỗng cũng có phòng.
+Move the pointer to guide the group. Left-click for a dash with turquoise sparks. Right-click for a pink ripple and a wider formation. The clicks also reach the app beneath.|Di chuột để dẫn đàn. Nhấp trái để bơi tới kèm tia sáng xanh. Nhấp phải tạo sóng hồng và giãn đội hình. Ứng dụng bên dưới vẫn nhận cú nhấp.
 Find Pet room size (%) just below Low power, above Ball. Drag between 50% and 120%. Start at 80%. Character size is independent.|Tìm Kích thước phòng thú (%) ngay dưới Tiết kiệm pin, phía trên Bóng. Kéo từ 50% đến 120%, thử 80% trước. Kích thước nhân vật là thanh khác.
 Under Preview run Test room for 15 seconds. In Motion set the room delay in seconds for cats, dogs and fish, or use Goose pond for geese.|Trong Xem thử, chạy Thử phòng trong 15 giây. Ở Chuyển động, đặt số giây chờ cho phòng mèo, chó và hồ cá hoặc chỉnh Goose pond cho ngỗng.
 Set Pet volume, then run Voice in Preview. With a cat selected, try Grooming and choose the interval or Off. Use Loading to preview the loading angle.|Chỉnh âm lượng thú rồi chạy thử giọng trong Xem thử. Với mèo, thử Chải lông rồi chọn chu kỳ hoặc Tắt. Dùng Loading để xem góc khi tải.
@@ -120,6 +122,9 @@ Only enable login code suggestions on a private screen. Avoid pinning sensitive 
 
 Keyboard and clipboard|Phím tắt và bộ nhớ tạm
 Quit --try and start normally to use replacement shortcuts. Open Shortcuts and enable one group at a time.|Thoát phiên --try và mở bình thường để dùng phím tắt thay thế. Mở Phím tắt rồi bật từng nhóm.
+Enable Alt+Tab. Choose Windows for live window previews or Apps to keep just the most recent window per app.|Bật Alt+Tab. Chọn Cửa sổ để xem trước từng cửa sổ hoặc Ứng dụng để chỉ giữ cửa sổ dùng gần nhất của mỗi app.
+In All tabs, keep Alt down while Windows loads accessible tabs. Tap Tab or Shift+Tab, type to filter or click a title. Release Alt to select. Esc cancels.|Ở Tất cả tab, giữ Alt để nạp tab. Dùng Tab hoặc Shift+Tab, gõ để lọc hay nhấp tiêu đề. Thả Alt để chọn. Nhấn Esc để hủy.
+A quick tap still switches windows. Apps decide which tabs they share with Windows. An app without accessible tabs stays as a window. Above 12 entries, Tab moves across pages.|Bấm nhanh vẫn chuyển cửa sổ. Mỗi app quyết định tab nào được chia sẻ với Windows. Nếu không đọc được tab, cửa sổ vẫn hiện. Khi có hơn 12 mục, dùng Tab để qua trang.
 Try Win for search, Win + 1 through 9 for pinned apps and Win + A for Quick settings.|Thử Win để tìm kiếm, Win + 1 đến 9 cho ứng dụng ghim và Win + A cho Cài đặt nhanh.
 Enable Remember what I copy in Privacy, then Win + V in Shortcuts. Copy a test sentence, press Win + V and search for a word.|Bật Ghi nhớ nội dung sao chép ở Quyền riêng tư, rồi bật Win + V ở Phím tắt. Sao chép một câu thử, nhấn Win + V và tìm một từ.
 Use Win + Ctrl + V for output and volume if enabled. If a shortcut conflicts with another tool, disable that group and try again.|Dùng Win + Ctrl + V để chọn đầu ra và âm lượng nếu đã bật. Khi phím tắt xung đột với ứng dụng khác, tắt nhóm đó rồi thử lại.
@@ -128,7 +133,8 @@ AI limits and accounts|Hạn mức AI và tài khoản
 Open AI limits and look for available sources such as T3 Code or Claude. Turn on a detected source. An unavailable source cannot supply numbers.|Mở Hạn mức AI và tìm nguồn như T3 Code hoặc Claude. Bật nguồn đã nhận diện. Nguồn chưa có trên máy sẽ không cung cấp số liệu.
 For your own data click Copy next to the example, save it as a JSON file and enter its full path in Something else. Press Enter.|Để dùng dữ liệu riêng, nhấn Sao chép cạnh mẫu, lưu thành tệp JSON và nhập đường dẫn đầy đủ vào Nguồn khác. Nhấn Enter.
 Choose On the bar, In the panel or Hidden for each account. Select Dual rings, Battery cells, Liquid glass or Watch cat.|Chọn Trên thanh, Trong bảng hoặc Ẩn cho từng tài khoản. Chọn Vòng kép, Cục pin, Bình lỏng hoặc Mèo canh giờ.
-Check whether numbers represent used or remaining capacity. Enable warnings to hear when a limit approaches or resets.|Kiểm tra số liệu đang biểu thị phần đã dùng hay còn lại. Bật cảnh báo khi sắp đạt ngưỡng hoặc hạn mức được đặt lại.
+Select Only rings for the bar. Outer = day (or short session if no day is supplied), inner = week. Hover for exact remaining percentages. Each account has its own pair.|Chọn Chỉ vòng trên thanh. Vòng ngoài là ngày, nếu thiếu sẽ dùng phiên ngắn. Vòng trong là tuần. Rê chuột để xem phần trăm còn lại. Mỗi tài khoản có một cặp vòng.
+White means full, gold 50%, red 12% or less. A dim track means no data. Choose Numbers for used or remaining percentages instead.|Trắng khi đầy, vàng ở 50%, đỏ khi còn tối đa 12%. Vòng mờ là thiếu dữ liệu. Chọn Số để tùy chỉnh cách hiện đã dùng hoặc còn lại.
 
 Weather and calendar|Thời tiết và lịch
 Type a town and wait for suggestions. Confirm the region and click Choose. Pick °C or °F, then open the weather island.|Gõ tên thành phố và chờ gợi ý. Kiểm tra khu vực rồi nhấn Chọn. Chọn °C hoặc °F rồi mở đảo thời tiết.
@@ -146,7 +152,7 @@ Check for updates|Kiểm tra cập nhật
 Open About → See what is new for the latest published release of BinhDang23/SmoothPet. The page may be unavailable until the first public release.|Mở Giới thiệu → Xem có gì mới để xem bản phát hành mới nhất của BinhDang23/SmoothPet. Trang có thể chưa có cho đến khi phát hành công khai.
 Enable Look for new versions for periodic checks or click the version row button to check now. A check alone installs nothing.|Bật Tìm phiên bản mới để kiểm tra định kỳ hoặc nhấn nút ở dòng phiên bản để kiểm tra ngay. Việc kiểm tra chưa cài bản mới.
 When a compatible newer build appears, save your work. Choose Review & install, read the notes and confirm installation. Wait for SmoothPet to restart.|Khi có bản mới tương thích, lưu công việc. Chọn Xem và cài đặt, đọc ghi chú rồi xác nhận cài. Chờ SmoothPet khởi động lại.
-This updates smooth.exe only. For a complete update, back up settings, quit, extract the new Windows ZIP to a fresh folder and run its smooth.exe.|Thao tác này chỉ cập nhật smooth.exe. Muốn cập nhật cả bộ, sao lưu cài đặt, thoát, giải nén ZIP Windows mới vào thư mục riêng rồi chạy smooth.exe trong đó.
+This build expects SmoothPet_Setup.exe. To upgrade manually, quit Smooth and PetCursor and install to the same folder or extract the full Windows ZIP to a new folder.|Bản này tìm SmoothPet_Setup.exe. Khi nâng cấp thủ công, thoát Smooth và PetCursor rồi cài vào cùng thư mục hoặc giải nén ZIP Windows đầy đủ ra thư mục mới.
 
 Quit and recover|Thoát và khôi phục
 To exit completely use About → Quit. Closing Settings with × leaves the bar running. Check that the Windows taskbar returns.|Để thoát hẳn, chọn Giới thiệu → Thoát. Dấu × trong Cài đặt vẫn giữ thanh hoạt động. Kiểm tra thanh tác vụ Windows đã trở lại.

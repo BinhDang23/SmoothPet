@@ -51,7 +51,7 @@ impl Overlay {
             self.cpu.breed(variant);
             self.variant = variant;
         }
-        self.room_scene.habitat = if variant == 14 {
+        self.room_scene.habitat = if matches!(variant,14|17..=21) {
             2
         } else if coat == cat_core::CatCoat::Dog {
             1
@@ -256,7 +256,7 @@ impl Overlay {
             self.cache = SleepCache::default();
         }
         let layer: &Layer =
-            if self.builtin && self.variant == 14 && state.show_cat && state.has_cursor {
+            if self.builtin && matches!(self.variant,14|17..=21) && state.show_cat && state.has_cursor {
                 let t = self.epoch.elapsed().as_secs_f32();
                 let mut pos = state.cat_pos;
                 let mut yaw = state.yaw;
@@ -268,8 +268,9 @@ impl Overlay {
                     );
                     yaw = phase;
                 }
-                self.school
-                    .school(pos, scale, self.dpi, self.screen, t, yaw);
+                let pulse=(state.action_progress.clamp(0.,1.)*std::f32::consts::PI).sin();
+                let hit=match state.action{CatAction::PawLeft=>pulse,CatAction::PawRight=>-pulse,CatAction::PawBoth=>pulse,_=>0.};
+                self.school.reef(pos,scale,self.dpi,self.screen,t,yaw,self.variant,hit);
                 &self.school
             } else if cacheable {
                 self.cache.key = Some(key);

@@ -42,7 +42,7 @@ Drop a file on the pill to pick it up later, or click a pet twice to feed it. Ex
   </picture>
 </p>
 
-Open **Pet Setting → Pet Party** and choose **Solo**, **Duo** or **Trio**. Mix 22 skins with 16 backgrounds. Pick a moonlit lake in Smooth mode, switch to Pixel, or let **Pet Weather** follow the location you chose in Weather and accounts.
+Open **Pet Setting → Pet Party** and choose **Solo**, **Duo** or **Trio**. Mix 22 skins with 16 backgrounds. Pick a moonlit lake in Smooth mode, switch to Pixel, or let **Pet Weather** follow the location you chose in Weather and accounts. Pet Weather is off by default for new profiles.
 
 Click the part of the island where your pet lives. In Trio, each pet gets a third of the island.
 
@@ -63,9 +63,9 @@ For three pets, start with a length of 280 px. Right-click a pet to check hunger
 <details>
 <summary><b>🐕　PetCursor　·　Dog room, aquarium and toys</b></summary>
 
-Turn on **PetCursor Setting → Enable PetCursor**. Choose from 17 characters, including a corgi, a rabbit and a school of five fish. Drag and release one of nine toys. A marble rolls farther, while a rubber ball bounces higher.
+Turn on **PetCursor Setting → Enable PetCursor**. Choose from 22 options. Coral Reef brings a sea turtle, jellyfish, octopus, manta ray and pufferfish together. Select one to swim alone. Left-click to dash or right-click to spread out with a pink ripple. Drag and release one of nine toys. A marble rolls farther, while a rubber ball bounces higher.
 
-<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Dog room with three available coat designs"> <img src="docs/images/aquarium.png" width="49%" alt="Five fish swimming in the aquarium"></p>
+<p align="center"><img src="docs/images/kennel.png" width="49%" alt="Dog room with three available coat designs"> <img src="docs/images/aquarium.png" width="49%" alt="Coral Reef companions swimming together"></p>
 
 The dog room above shows three breeds together for comparison. PetCursor hosts one companion or one school at a time. Use **Preview → Test room** to see a room for 15 seconds and adjust its size.
 
@@ -128,6 +128,8 @@ Click the arrow next to the volume slider for per-app levels. Choose the tiles y
 
 Open **Settings → AI limits → Display style**. Choose an available source such as Codex, Claude Code or T3 Code, or point SmoothPet at a JSON file or HTTPS feed. Each account shows its own reset times. The examples below use demo data.
 
+**On the bar → Only rings** shows one pair per account. The outer ring shows remaining daily capacity or a shorter session if daily data is unavailable. The inner ring shows the week. White means full, yellow half, red 12% or less. Hover for values.
+
 | Dual rings | Battery cells |
 | :---: | :---: |
 | ![Session and week](docs/images/limits-rings.png) | ![Twenty cells per limit](docs/images/limits-cells.png) |
@@ -151,7 +153,7 @@ Enable the shortcut groups you want in **Settings → Shortcuts** when running n
 | --- | --- |
 | <kbd>Win</kbd> | Search apps and files, calculate or type `timer 10` |
 | <kbd>Win</kbd> + <kbd>1</kbd> … <kbd>9</kbd> | Switch to a pinned app. Add Shift for a new window |
-| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Switch windows and type to filter |
+| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Settings → Shortcuts → Windows, All tabs or Apps. Hold Alt while accessible tabs load and type to filter. Apps without exposed tabs stay grouped by window. |
 | <kbd>Win</kbd> + <kbd>A</kbd> / <kbd>N</kbd> / <kbd>B</kbd> | Quick settings / notifications / tray icons |
 | <kbd>Win</kbd> + <kbd>V</kbd> | Search clipboard history when enabled |
 | <kbd>Win</kbd> + <kbd>Ctrl</kbd> + <kbd>V</kbd> | Sound output and mixer |
@@ -171,7 +173,7 @@ Quit from **Settings → About → Quit**. If you need to bring the Windows task
 .\smooth.exe --restore
 ```
 
-For upgrades, use a SmoothPet build. The upstream updater in About can replace the custom shell with Smooth.
+About checks SmoothPet Releases for `SmoothPet_Setup.exe`. Back up your settings and save work before confirming installation.
 
 ### Data and privacy
 

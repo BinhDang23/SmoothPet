@@ -232,6 +232,7 @@ pub enum Act {
     CloseApp(String),
     EndTask(String),
     EndProcess(u32),
+    TabTarget(isize),
     Window(isize),
     ShowDesktop,
     CloseWindow(isize),
@@ -580,6 +581,8 @@ pub struct State {
     pub wifi_open: Option<String>,
     /// The network that is forgotten if somebody says yes.
     pub wifi_forget: Option<String>,
+    pub tab_targets: HashMap<isize,crate::tabs::Tab>,
+    pub tab_token:u64,
     pub switch: Vec<isize>,
     pub monitor: isize,
     /// The main one of the screens with a bar.
@@ -742,6 +745,8 @@ impl State {
             wifi_show: false,
             wifi_open: None,
             wifi_forget: None,
+            tab_targets: Default::default(),
+            tab_token:0,
             switch: vec![],
             monitor: 0,
             main: 0,

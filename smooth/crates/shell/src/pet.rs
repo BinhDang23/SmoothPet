@@ -264,7 +264,7 @@ impl Pet {
     pub fn draw(&self, p: &Painter, r: Rect, ink: Color, s: &Studio, frame_clip: bool) {
         let mut scene = s.get("scene", 0).clamp(0, 15) as usize;
         use smooth_core::feeds::Sky;
-        if let Some(sky) = self.sky.filter(|_| s.get("pet_weather", 1) != 0) {
+        if let Some(sky) = self.sky.filter(|_| s.get("pet_weather", 0) != 0) {
             scene = match sky {
                 Sky::Clear => 5,
                 Sky::Partly => 6,

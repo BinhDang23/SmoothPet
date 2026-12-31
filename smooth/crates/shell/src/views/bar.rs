@@ -113,7 +113,15 @@ fn detail(st: &State, i: Island) -> String {
         }),
         Island::Network => format!("{} {}, {} {}", tr("Download"), speed(s.down), tr("Upload"), speed(s.up)),
         Island::Ai => {
-            let all: Vec<_> = on_bar(st).map(|(p, w)| format!("{} {}: {}", p.name, super::widgets::window_name(&w), limit(&st.cfg.ai, w.used))).collect();
+            let all: Vec<_> = on_bar(st).map(|(p,w)| {
+                if st.cfg.ai.detail != Detail::Rings {return format!("{} {}: {}",p.name,super::widgets::window_name(&w),limit(&st.cfg.ai,w.used));}
+                let vi=smooth_core::i18n::language_code()=="vi";
+                let values=quota_pair(p,utc(st)).into_iter().enumerate().map(|(i,w)|{
+                    let name=if i==1 {if vi {"Tuần"}else{"Week"}} else if w.as_ref().is_some_and(|x|x.length!=86400) {if vi{"Phiên"}else{"Session"}} else if vi{"Ngày"}else{"Day"};
+                    format!("{} {}",name,w.map_or_else(||"—".into(),|x|percent(1.-x.used/100.)))
+                }).collect::<Vec<_>>().join(" · ");
+                format!("{} · {} {}",p.name,if vi{"Còn lại"}else{"Remaining"},values)
+            }).collect();
             all.join(", ")
         }
         Island::ScreenTime => span(st.screen.total(Date::of(st.now))),
@@ -165,6 +173,30 @@ fn on_bar(st: &State) -> impl Iterator<Item = (&smooth_core::usage::Plan, smooth
     st.accounts.iter().zip(seats).filter(|x| x.1 == smooth_core::config::Seat::Bar).filter_map(|(p, _)| Some((p, p.main(st.cfg.ai.number, utc(st))?)))
 }
 
+fn quota_pair(p:&smooth_core::usage::Plan,now:i64)->[Option<smooth_core::usage::Window>;2] {
+    let best=|seconds|p.windows.iter().filter(|w|w.length==seconds).min_by_key(|w|!w.label.is_empty());
+    let short=best(86400).or_else(||p.windows.iter().filter(|w|w.length>0 && w.length<86400).max_by_key(|w|(w.label.is_empty(),w.length)));
+    [short,best(604800)].map(|w|w.map(|x|x.current(now)))
+}
+#[test]
+fn quota_periods_and_reset(){
+    use smooth_core::usage::{Plan,Window};
+    let window=|length,used,resets_at|Window{length,used,resets_at,label:String::new()};
+    let mut p=Plan{windows:vec![window(604800,50.,900),window(18000,30.,900)],..Default::default()};
+    assert_eq!(quota_pair(&p,10)[0].as_ref().unwrap().length,18000);
+    p.windows.push(window(86400,90.,20));
+    let [day,week]=quota_pair(&p,30);
+    assert_eq!(day.unwrap().used,0.);
+    assert_eq!(week.unwrap().used,50.);
+    assert_eq!(quota_color(1.).hex(),Color::WHITE.hex());
+    assert!(quota_color(0.1).g<quota_color(0.5).g);
+}
+fn quota_color(left:f32)->Color {
+    use smooth_core::color::rgb;
+    let gold=rgb(0xffcf45);
+    if left>=0.5 {gold.mix(Color::WHITE,(left-0.5)*2.)}
+    else {rgb(0xff414d).mix(gold,((left-0.12)/0.38).clamp(0.,1.))}
+}
 pub fn percent(v: f32) -> String {
     smooth_core::i18n::percent((v.clamp(0.0, 1.0) * 100.0).round() as u32)
 }
@@ -539,15 +571,19 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
             let mut any = false;
             let cfg = &st.cfg.ai;
             if cfg.detail == Detail::Rings && on_bar(st).next().is_some() {
-                // One small thing, quiet until a limit is nearly used up. The rest is a click away.
-                f.x = (f.h - 24.0) / 2.0;
-                f.add(24.0, |ui, r| {
-                    for (i, (_, w)) in on_bar(st).take(3).enumerate() {
-                        let v = w.used / 100.0;
-                        ui.p.ring(r.cx(), r.cy(), 10.6 - 3.7 * i as f32, 2.3, cfg.shown(v), if v > 0.8 { load_color(&c, v) } else { c.dim }, load_track(&c, v));
-                    }
-                });
-                f.x += (f.h - 24.0) / 2.0;
+                f.x=6.;
+                for (p,_) in on_bar(st) {
+                    f.add(30.,|ui,r|{
+                        for (i,w) in quota_pair(p,utc(st)).into_iter().enumerate(){
+                            let radius=if i==0{11.5}else{7.25};
+                            let left=w.as_ref().map_or(0.,|v|(1.-v.used/100.).clamp(0.,1.));
+                            let ink=quota_color(left);
+                            let track=if w.is_none(){c.dim.alpha(0.22)}else if left==0.{ink.alpha(0.55)}else{c.dim.alpha(0.35)};
+                            ui.p.ring(r.cx(),r.cy(),radius,2.45,left,ink,track);
+                        }
+                    });
+                }
+                f.gap(6.);
                 return;
             }
             for (p, w) in on_bar(st) {
@@ -605,7 +641,9 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
         }
         _ => {}
     }
-    f.gap(14.0);
+    // Match the leading padding on the three status meters so an expanded
+    // status panel is less likely to displace a centered island.
+    f.gap(if matches!(i,Island::Memory|Island::Cpu|Island::Disk){10.}else{14.});
 }
 
 /// Seconds since 1970 in UTC; the state keeps local time.

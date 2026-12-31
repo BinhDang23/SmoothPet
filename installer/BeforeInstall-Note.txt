@@ -1,8 +1,28 @@
-LƯU Ý TRƯỚC KHI CÀI ĐẶT SMOOTHPET
+SmoothPet V5.4.0  ·  Windows 11 x64
 
-• Smooth là thanh taskbar / dock tùy biến chạy cùng các hiệu ứng và tiện ích nhanh.
-• PetCursor là một ứng dụng RIÊNG BIỆT (PetCursor.exe) nằm sẵn bên trong thư mục bạn chọn để cài đặt.
-• Hằng ngày chỉ cần mở Smooth từ shortcut ngoài Desktop hoặc Start Menu; không cần chạy riêng PetCursor.exe trừ khi muốn dùng độc lập (standalone).
-• Nếu đang mở PetCursor standalone, hãy tắt trước khi bật chế độ tích hợp trong Smooth.
-• File chưa ký số: nếu Windows SmartScreen cảnh báo, chỉ tiếp tục khi bạn tin cậy nguồn tải.
-• Dữ liệu thời tiết sử dụng Open-Meteo (CC BY 4.0). SmoothPet là dự án độc lập, không liên kết với Microsoft.
+TRƯỚC KHI CÀI ĐẶT
+
+Lưu công việc đang mở. Nếu đang chạy bản cũ, chọn Cài đặt → Giới thiệu → Thoát và đóng PetCursor chạy riêng trong khay hệ thống. Khi nâng cấp, chọn đúng thư mục đã cài trước đó.
+
+Cấu hình Smooth được lưu tại %LOCALAPPDATA%\Smooth\. Bạn có thể sao lưu trong Quyền riêng tư trước khi cài.
+
+BẮT ĐẦU
+
+Mở Smooth từ Desktop hoặc Start. Nhấn bánh răng → Hướng dẫn để xem từng bước. Bật PetCursor trong Cài đặt PetCursor. Nếu muốn chạy PetCursor độc lập, tắt chế độ tích hợp trước.
+
+ĐIỂM MỚI
+
+• Hạn mức AI → Chỉ vòng. Vòng ngoài hiển thị ngày hoặc phiên khi nguồn chỉ có phiên. Vòng trong hiển thị tuần. Trắng là đầy, vàng là còn một nửa, đỏ là sắp hết.
+• Phím tắt → Alt+Tab. Chọn Cửa sổ, Tất cả tab hoặc Ứng dụng. Giữ Alt để các tab được hỗ trợ hiện ra, gõ để lọc rồi thả Alt. Các ứng dụng không chia sẻ tab qua Windows vẫn hiện theo cửa sổ.
+• PetCursor → Coral Reef. Chọn cả nhóm hoặc một trong năm sinh vật biển. Nhấp trái để bơi tới, nhấp phải để đổi hướng và tỏa hiệu ứng. Thử phòng để xem hồ cá.
+• Thời tiết trên đảo mặc định tắt. Lựa chọn đã lưu trước đó vẫn được ưu tiên.
+
+CẬP NHẬT VÀ KHÔI PHỤC
+
+Trong Giới thiệu, chọn Kiểm tra ngay. Khi có bản tương thích, đọc ghi chú, lưu công việc rồi xác nhận cập nhật. SmoothPet dùng SmoothPet_Setup.exe từ GitHub Releases của BinhDang23/SmoothPet. Nếu phiên bản cũ không nhận bộ cài, tải gói mới tại https://github.com/BinhDang23/SmoothPet/releases.
+
+Nếu thanh tác vụ Windows chưa hiện lại sau khi thoát, mở PowerShell tại thư mục cài đặt và chạy .\smooth.exe --restore.
+
+GIẤY PHÉP
+
+Smooth dùng GPLv3. Các thư viện motion, shapes và compose dùng MIT hoặc Apache 2.0. PetCursor dùng MIT. Xem LICENSE và PetCursor-LICENSE.txt. Dữ liệu thời tiết do Open-Meteo cung cấp theo CC BY 4.0. SmoothPet là dự án độc lập với Microsoft.
