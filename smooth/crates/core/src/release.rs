@@ -6,10 +6,10 @@ use std::fmt;
 /// Where releases come from.
 pub const REPO: &str = "BinhDang23/SmoothPet";
 
-/// The file of a release that is the program, for this processor. Older copies know the first name only.
-const FILE: &str = if cfg!(target_arch = "aarch64") { "smooth-arm64.exe" } else { "smooth.exe" };
+/// The installer asset on GitHub Releases used for silent in-place updates.
+const FILE: &str = "SmoothPet_Setup.exe";
 /// Nothing this program has a reason to be bigger than.
-pub const LARGEST: u64 = 64 << 20;
+pub const LARGEST: u64 = 128 << 20;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Version(pub u32, pub u32, pub u32);
@@ -163,7 +163,7 @@ mod tests {
             "assets": [{
                 "name": FILE, "size": 3000000, "digest": "sha256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD",
                 "url": "https://api.github.com/repos/BinhDang23/SmoothPet/releases/assets/1",
-                "browser_download_url": "https://github.com/BinhDang23/SmoothPet/releases/download/v0.3.0/smooth.exe",
+                "browser_download_url": "https://github.com/BinhDang23/SmoothPet/releases/download/v0.3.0/SmoothPet_Setup.exe",
             }],
         });
         change(&mut v);
@@ -220,8 +220,8 @@ mod tests {
         assert_eq!(answer(|v| v["assets"][0]["digest"] = Value::Null), None);
         assert_eq!(answer(|v| v["assets"][0]["digest"] = "sha256:12".into()), None);
         assert_eq!(answer(|v| v["assets"][0]["size"] = (1u64 << 40).into()), None);
-        assert_eq!(answer(|v| v["assets"][0]["browser_download_url"] = "https://github.com/BinhDang23/SmoothPet-shell/releases/download/v0.3.0/smooth.exe".into()), None);
-        assert_eq!(answer(|v| v["assets"][0]["browser_download_url"] = "http://github.com/BinhDang23/SmoothPet/releases/download/v0.3.0/smooth.exe".into()), None);
+        assert_eq!(answer(|v| v["assets"][0]["browser_download_url"] = "https://github.com/BinhDang23/SmoothPet-shell/releases/download/v0.3.0/SmoothPet_Setup.exe".into()), None);
+        assert_eq!(answer(|v| v["assets"][0]["browser_download_url"] = "http://github.com/BinhDang23/SmoothPet/releases/download/v0.3.0/SmoothPet_Setup.exe".into()), None);
         assert_eq!(read(r#"{"message": "Not Found"}"#), None);
     }
     #[test]

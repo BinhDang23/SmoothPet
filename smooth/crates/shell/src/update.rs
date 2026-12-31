@@ -30,6 +30,7 @@ fn exe() -> PathBuf {
     std::env::current_exe().unwrap_or_default()
 }
 /// The files next to the program that updating needs: the one to come and the one before.
+#[allow(dead_code)]
 fn new(exe: &Path) -> PathBuf {
     exe.with_extension("new.exe")
 }
@@ -98,37 +99,41 @@ fn bytes(link: &Link, r: &Release) -> Result<Vec<u8>, String> {
     Ok(b)
 }
 
-fn replace(exe: &Path, bytes: &[u8], r: &Release, trial: bool) -> Result<(), String> {
+fn replace(exe: &Path, bytes: &[u8], _r: &Release, _trial: bool) -> Result<(), String> {
     // Reject non-executable downloads before Windows tries to launch them.
     if !bytes.starts_with(b"MZ") {
         return Err(tr("The new version does not start on this computer").into());
     }
-    let (new, old) = (new(exe), old(exe));
+    let setup = std::env::temp_dir().join("SmoothPet_Setup.exe");
     let write = || {
         use std::io::Write;
-        let mut f = std::fs::File::create(&new)?;
+        let mut f = std::fs::File::create(&setup)?;
         f.write_all(bytes)?;
         f.sync_all()
     };
-    // A folder that belongs to administrators, for example.
     write().map_err(|e| format!("{} {e}", tr("Smooth cannot change its own file:")))?;
-    if says(&new).as_deref() != Some(&format!("SmoothPet {}", r.version)) {
-        let _ = std::fs::remove_file(&new);
-        return Err(tr("The new version does not start on this computer").into());
-    }
-    make_room(&old, Duration::from_secs(30));
-    // Windows lets a program that is running be renamed, but not overwritten.
-    let swapped = std::fs::rename(exe, &old).and_then(|_| std::fs::rename(&new, exe).inspect_err(|_| drop(std::fs::rename(&old, exe))));
-    swapped.map_err(|e| format!("{} {e}", tr("Smooth cannot change its own file:")))?;
-    let mut c = Command::new(&old);
-    c.args(["--handover", &std::process::id().to_string(), &r.version.to_string()]).args(trial.then_some("--try"));
-    c.creation_flags(CREATE_NEW_PROCESS_GROUP.0 | DETACHED_PROCESS.0).spawn().map(drop).map_err(|e| {
-        let _ = std::fs::rename(exe, &new);
-        let _ = std::fs::rename(&old, exe);
-        e.to_string()
-    })
+    // Pass the current install directory so Inno Setup silently overwrites in place
+    // even if the user moved or forgot where they originally installed SmoothPet.
+    let dir = exe.parent().unwrap_or_else(|| Path::new("."));
+    Command::new(&setup)
+        .args([
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/CLOSEAPPLICATIONS",
+            "/FORCECLOSEAPPLICATIONS",
+            &format!("/DIR={}", dir.display()),
+        ])
+        .creation_flags(CREATE_NEW_PROCESS_GROUP.0 | DETACHED_PROCESS.0)
+        .spawn()
+        .map(drop)
+        .map_err(|e| {
+            let _ = std::fs::remove_file(&setup);
+            e.to_string()
+        })
 }
 /// Right after an update the program before it still watches over this one, and Windows keeps the file of whatever is running.
+#[allow(dead_code)]
 fn make_room(old: &Path, time: Duration) {
     let since = Instant::now();
     while std::fs::remove_file(old).is_err() && old.exists() && since.elapsed() < time {
@@ -136,6 +141,7 @@ fn make_room(old: &Path, time: Duration) {
     }
 }
 /// What a program answers to `--version`, if it does so within a moment.
+#[allow(dead_code)]
 fn says(exe: &Path) -> Option<String> {
     let mut p = Command::new(exe).arg("--version").stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).creation_flags(CREATE_NO_WINDOW.0).spawn().ok()?;
     // Whoever looks for viruses wants to see a new program first, and may take a while.
@@ -147,6 +153,7 @@ fn says(exe: &Path) -> Option<String> {
     end.filter(|ok| *ok).map(|_| String::from_utf8_lossy(&out.stdout).trim().to_string())
 }
 /// `Some(true)`: it has ended well. `None`: it is still running after that time.
+#[allow(dead_code)]
 fn wait(p: &mut Child, time: Duration) -> Option<bool> {
     let since = Instant::now();
     loop {
