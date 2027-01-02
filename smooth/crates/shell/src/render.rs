@@ -903,3 +903,32 @@ fn demo(dark: bool, wall: Option<&str>, accent: Option<Color>) -> State {
     st.towns = vec![];
     st
 }
+
+#[test]
+fn pill_controls_survive_content_changes() {
+    let e = crate::ui::tests::Easel::new();
+    let ctx = crate::ui::tests::screen(1080.);
+    for name in ["pill-idle", "pill-toast", "pill-volume", "pill-agent", "pill-timer", "pill-music", "pill-shot", "live"] {
+        let mut st = demo(true, None, None);
+        if name == "live" {
+            st.track = None;
+            st.code = None;
+            st.events.clear();
+            st.live = vec![crate::activity::Item { name:"Installer".into(), detail:String::new(), progress:None }];
+        } else if name == "pill-shot" {
+            st.stash.push(StashKind::Image("test.png".into()), 100, Some(Picture { w:800,h:600,bytes:100,shot:true }));
+            st.shot = Some(Shot { id:st.stash.items[0].id,until:Instant::now()+Duration::from_secs(60),away:false });
+        } else {
+            pick(&mut st, name).unwrap();
+        }
+        let out = e.draw(&st,ctx,(720.,views::bar::pill_height(&st)),|ui|views::bar::draw(ui,Island::Pill));
+        let star = out.spots.iter().find(|s|matches!(s.act,Act::Deck(6,0))).unwrap();
+        let hub = out.spots.iter().find(|s|s.label=="Pill Hub").unwrap();
+        assert!(star.r.right()<hub.r.x && star.take.is_none() && hub.take.is_none(),"{name}");
+        if name=="pill-shot" {
+            let shot=views::bar::shot_place(&st).unwrap();
+            assert!(shot.x>=star.r.right() && shot.right()<hub.r.x);
+            assert!(out.spots.iter().any(|s|s.take.is_some()));
+        }
+    }
+}

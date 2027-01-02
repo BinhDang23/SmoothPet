@@ -571,7 +571,7 @@ fn islands(l: &mut List) {
     switch(l, "Smart shortcut", "Show a shortcut for alerts or unfinished tasks", "smart", true);
     switch(l, "Hide titles", "Use app names in the Pill and Hub", "private", false);
     l.note("Middle-click the Pill for the Hub. Right-click for windows.");
-    switch(l, "Second activity", "Show a second action beside music, timers and the greeting", "secondary", true);
+    switch(l, "Second activity", "Keep the gold task star on the Pill", "secondary", true);
     l.note(crate::local::label("Shift + wheel on the Pill · 1–6 or Ctrl + Tab in the Hub"));
     switch(l, "Controls", "Hub, mute and playback", "controls", true);
     switch(l, "Song progress", "Drag under the title to seek when supported", "timeline", true);

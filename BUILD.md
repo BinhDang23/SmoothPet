@@ -1,4 +1,4 @@
-# Biên dịch SmoothPet V5.4.1 trên Windows x64
+# Biên dịch SmoothPet V5.4.2 trên Windows x64
 
 Thư mục gốc gồm hai workspace Rust, mã nguồn công cụ C# và tài liệu tiếng Việt. Dùng README.vi.md để xem cách sử dụng. Giữ nguyên các giấy phép đi kèm.
 
@@ -37,11 +37,11 @@ Chạy từ thư mục gốc trong PowerShell.
 
 ## Tạo bộ cài
 
-Sau khi Build.cmd hoàn tất, mở installer/SmoothPet-Setup.iss trong Inno Setup rồi chọn Compile. Script đọc thư mục dist cạnh installer. Khi dùng riêng script và BeforeInstall-Note.txt, giải nén gói win64 cạnh script để có SmoothPet-V5.4.1-win64/SmoothPet/smooth.exe hoặc SmoothPet/smooth.exe.
+Sau khi Build.cmd hoàn tất, mở installer/SmoothPet-Setup.iss trong Inno Setup rồi chọn Compile. Script đọc thư mục dist cạnh installer. Khi dùng riêng script và BeforeInstall-Note.txt, giải nén gói win64 cạnh script để có SmoothPet-V5.4.2-win64/SmoothPet/smooth.exe hoặc SmoothPet/smooth.exe.
 
 Đăng tệp SmoothPet_Setup.exe kèm ZIP của phiên bản tương ứng để trình cập nhật trong bản này nhận diện được bộ cài.
 
-## Kiểm tra chuyển động dưới nước của V5.4.1
+## Kiểm tra chuyển động dưới nước của V5.4.2
 
 Chạy từ thư mục gốc sau khi biên dịch, dùng Python 3 với thư viện chuẩn.
 

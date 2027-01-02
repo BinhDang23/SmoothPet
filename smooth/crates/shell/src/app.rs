@@ -3402,6 +3402,29 @@ fn interaction_smoke() {
     let at = crate::acts::At { monitor: m, from: rect(0., 0., 24., 24.), slot: Slot::Sheet, x: 0., y: 0. };
     a.open(What::Settings(Page::Pet), Some(m), None);
     a.settle();
+    // Exercise the same pointer events as dragging each edge and corner.
+    for (sx,sy) in [(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,-1),(-1,1),(1,1)] {
+        let screen = &a.screens[0];
+        let input = screen.input;
+        let original = screen.surface(Slot::Sheet).unwrap().rect;
+        let at_edge = |min: f32, len: f32, dir| match dir {
+            -1 => min+5.,
+            1 => min+len-5.,
+            _ => min+len/2.,
+        };
+        let start = (at_edge(original.x, original.w, sx), at_edge(original.y, original.h, sy));
+        let (x,y,_) = screen.on_desktop(start, original);
+        let (end_x,end_y,_) = screen.on_desktop((start.0-12.*sx as f32,start.1-10.*sy as f32), original);
+        a.input(Ev::Press(input,win::Button::Left,x,y));
+        assert!(matches!(a.grab,crate::input::Grab::Resize(..)), "edge {sx},{sy}");
+        a.input(Ev::Move(input,end_x,end_y));
+        a.input(Ev::Release(input,win::Button::Left,end_x,end_y));
+        a.settle();
+        let actual = a.screens[0].surface(Slot::Sheet).unwrap().rect;
+        let expected = crate::layout::ResizeEdge(sx,sy).drag(a.screens[0].ctx,original,-12.*sx as f32,-10.*sy as f32);
+        assert!((actual.w-expected.w).abs() <= 2. && (actual.h-expected.h).abs() <= 2.);
+        assert!((actual.x-expected.x).abs() <= 2. && (actual.y-expected.y).abs() <= 2.);
+    }
     for length in [320, 192, 128, 198, 282, 128, 206] {
         a.set(|c| {
             c.bar.put(Island::Pet, Some(smooth_core::config::Zone::Left));

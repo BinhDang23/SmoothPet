@@ -1,14 +1,14 @@
 ﻿; =====================================================================
-; SmoothPet V5.4.1 — Inno Setup Installer Script
+; SmoothPet V5.4.2 — Inno Setup Installer Script
 ; Hỗ trợ cài mới lẫn tự động cập nhật ngầm (/VERYSILENT /DIR=...)
 ; =====================================================================
 
 #define MyAppName "SmoothPet"
-#define MyAppVersion "5.4.1"
+#define MyAppVersion "5.4.2"
 #define MyAppExeName "smooth.exe"
 #define MyPetExeName "PetCursor.exe"
-#if FileExists(SourcePath + "SmoothPet-V5.4.1-win64\SmoothPet\smooth.exe")
-  #define SourceDir "SmoothPet-V5.4.1-win64\SmoothPet"
+#if FileExists(SourcePath + "SmoothPet-V5.4.2-win64\SmoothPet\smooth.exe")
+  #define SourceDir "SmoothPet-V5.4.2-win64\SmoothPet"
 #elif FileExists(SourcePath + "..\dist\smooth.exe")
   #define SourceDir "..\dist"
 #else

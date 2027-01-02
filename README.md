@@ -11,6 +11,16 @@
   <img src="docs/images/prism-light.png" width="100%" alt="Prism bar with three cats, a music player, pinned apps and battery status">
 </picture>
 
+<a id="changes"></a>
+
+## New in V5.4.2
+
+Drag any Settings edge or corner to resize. The gold task star and Hub arrow stay within reach while the Pill shows an alert, an installation or a screenshot.
+
+<p align="center"><img src="docs/images/pill-toast-en.png" width="59%" alt="Notification"> <img src="docs/images/pill-shot-en.png" width="39%" alt="Drag a screenshot from the Pill"></p>
+
+[Pet Bar](#pets)　·　[PetCursor](#cursor)　·　[Pill and Settings](#changes)　·　[Explore](#gallery)
+
 <a id="start"></a>
 ## Try SmoothPet
 
@@ -31,7 +41,7 @@ From your Downloads folder in PowerShell, run the command matching your package.
 
 ~~~powershell
 Get-FileHash .\SmoothPet_Setup.exe -Algorithm SHA256
-Get-FileHash .\SmoothPet-V5.4.1-win64.zip -Algorithm SHA256
+Get-FileHash .\SmoothPet-V5.4.2-win64.zip -Algorithm SHA256
 ~~~
 
 Compare all 64 digits with the matching entry in **SHA256SUMS.txt** from a trusted release. If the values differ, stop and download the file again. The release also includes a separate list of checksums for the three EXEs in the app folder. After updating an individual component, use its new checksum.
@@ -48,17 +58,21 @@ Drop a file on the pill to pick it up later, or click a pet twice to feed it. Ex
 
 <a id="pets"></a>
 
+## Pet Bar · Meet the trio
+
+Right-click the gear to open **Pet Setting**. Enable the island and choose its position. For **Pet Party → Trio**, try **330 px** to give each pet room to play. Compare the two drawing styles below.
+
+| Smooth | Pixel |
+|:---:|:---:|
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-sakura.png"><img src="docs/images/bar-sakura.webp" width="100%" alt="Sakura · Petting"></picture><br>**Sakura · Petting** | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-neon.png"><img src="docs/images/bar-neon.webp" width="100%" alt="City lights · Dancing"></picture><br>**City lights · Dancing** |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-winter.png"><img src="docs/images/bar-winter.webp" width="100%" alt="Snow · Yarn chase"></picture><br>**Snow · Yarn chase** | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-lagoon.png"><img src="docs/images/bar-lagoon.webp" width="100%" alt="Lagoon · Double jump"></picture><br>**Lagoon · Double jump** |
+
 <details>
-<summary><b>🐾　Pet Island　·　Trio, weather and XP</b></summary>
+<summary><b>🐾 Island gestures, levels and weather</b></summary>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pet-snow.png">
-    <img src="docs/images/party.webp" width="78%" alt="A beagle, a Samoyed and a Mandarin duck playing ball on Pet Island">
-  </picture>
-</p>
+Choose **Solo**, **Duo** or **Trio**, then set each pet’s appearance. Pick from 22 skins, 16 backgrounds and two drawing styles. Set **Length** from 128 to 440 px, walk speed from 30% to 220%, and the wait before a nap from 5 to 120 seconds.
 
-Open **Pet Setting → Pet Party** and choose **Solo**, **Duo** or **Trio**. Mix 22 skins with 16 backgrounds. Pick a moonlit lake in Smooth mode, switch to Pixel, or let **Pet Weather** follow the location you chose in Weather and accounts. Pet Weather is off by default for new profiles.
+Turn on **Pet Weather** to use the location in **Weather and accounts**. Turn it off to keep your chosen scenery. New profiles start with weather off.
 
 Click the part of the island where your pet lives. In Trio, each pet gets a third of the island.
 
@@ -76,12 +90,20 @@ For three pets, start with a length of 280 px. Right-click a pet to check hunger
 
 </details>
 
+<a id="cursor"></a>
+
+## PetCursor · Companions that follow your pointer
+
+Turn on **PetCursor Setting → Enable PetCursor** and choose from 26 characters and groups. Try **Coral Reef** for a school of three tropical fish or **Lagoon** for the five companions on the right.
+
+| Three individual tricks | Lagoon |
+|:---:|:---:|
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/marine.png"><img src="docs/images/reef-tricks.webp" width="100%" alt="Jellyfish, octopus and pufferfish"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/marine.png"><img src="docs/images/reef-lagoon.webp" width="100%" alt="Five swimmers"></picture> |
+
+The left clip shows three individual choices side by side. Select one species or group at a time in the app.
+
 <details>
-<summary><b>🐕　PetCursor　·　Dog room, aquarium and toys</b></summary>
-
-Turn on **PetCursor Setting → Enable PetCursor** and choose from 26 options. **Coral Reef** combines Clownfish, Blue Tang and Bannerfish. Choose one to swim alone. **Lagoon** brings together Sea Turtle, Jellyfish, Octopus, Manta Ray and Pufferfish.
-
-### V5.4.1 · Marine gestures
+<summary><b>🐠 Try the underwater gestures</b></summary>
 
 | Gesture | Response |
 | --- | --- |
@@ -101,6 +123,20 @@ Start with **Frame limit** at **60**, **Low power** off, **Idle animation** set 
 
 <p align="center"><img src="docs/images/Reef-actions.png" width="340" alt="Feeding and whirlpool animation"></p>
 
+</details>
+
+<details>
+<summary><b>🐕 Rooms, toys and movement</b></summary>
+
+| Setting | Try it |
+|---|---|
+| Character | Choose Corgi, Dalmatian, Husky, Beagle or Samoyed. Cats, a hamster, a rabbit and a goose are also available. |
+| Room | Under Preview, select **Test room** for 15 seconds. Set room size from 50% to 120%. |
+| Ball | Pick yarn, basketball, tennis, beach, dots, marble, rubber, football or star. Choose the colour, size and rebound, then drag and release. |
+| Pointer | Set the dot to **Off**, **Smart** or **Always**. Adjust radius, outline and colours. |
+| Motion | Move your companion away from the pointer with X/Y offsets. Tune spring and damping to adjust how it follows. |
+| Performance | For a 60 FPS target, set Frame limit to 60 and turn Low power off. Low power caps movement at 15 FPS. |
+
 <p align="center"><img src="docs/images/kennel.png" width="49%" alt="Dog room with three available coat designs"> <img src="docs/images/aquarium.png" width="49%" alt="Coral Reef companions swimming together"></p>
 
 The dog room above shows three breeds together for comparison. PetCursor hosts one companion or one school at a time. Use **Preview → Test room** to see a room for 15 seconds and adjust its size.
@@ -108,6 +144,14 @@ The dog room above shows three breeds together for comparison. PetCursor hosts o
 With **Interactive Pet World** on, an idle pet may sleep, visit the island or perch on a window. To invite it over, put Pet Island on your primary display and choose **Play together → Visit** while the pet is outside its room.
 
 </details>
+
+### Resize Settings and use the Pill
+
+Drag a side to adjust one dimension, a corner to adjust both, or empty space in the header to move the window. Settings keeps its size across pages and after minimizing and restoring during the same session. **General → Size** scales the whole interface.
+
+Enable **Islands → Pill → Controls** and **Second activity** to show both buttons. Click the star for running tasks, click the arrow for the Hub, or right-click the arrow for Tools. Drag a screenshot thumbnail to another app to share it.
+
+<p align="center"><img src="docs/images/compact-en.png" width="41%" alt="Compact Settings"> <img src="docs/images/cursor-en.png" width="57%" alt="Expanded Settings"></p>
 
 <a id="hub"></a>
 

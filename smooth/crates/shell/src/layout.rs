@@ -158,6 +158,46 @@ pub fn at(st: &State, ctx: Ctx, x: f32, y: f32, s: (f32, f32)) -> Rect {
 pub fn follow_island(x: f32, was: Rect, is: Rect) -> f32 {
     is.x + (x - was.x).clamp(0.0, is.w)
 }
+pub fn settings_size(ctx: Ctx, requested: (f32, f32)) -> (f32, f32) {
+    let limit = |value: f32, min: f32, available: f32| value.max(min).min(available.max(1.0));
+    (limit(requested.0, 752., ctx.w - 24.), limit(requested.1, 510., ctx.h - 90.))
+}
+
+/// Axis signs identify the edge being dragged. Zero keeps that axis fixed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ResizeEdge(pub i8, pub i8);
+impl ResizeEdge {
+    pub fn hit(r: Rect, x: f32, y: f32) -> Option<Self> {
+        if !r.contains(x,y) { return None; }
+        let axis = |lo: f32, hi: f32, band: f32| {
+            if lo < band { -1 } else if hi <= band { 1 } else { 0 }
+        };
+        let (left, right, top, bottom) = (x-r.x, r.right()-x, y-r.y, r.bottom()-y);
+        let corner = left.min(right) < 16. && top.min(bottom) < 16.;
+        let band = if corner { 16. } else { 7. };
+        let edge = Self(axis(left,right,band),axis(top,bottom,band));
+        (edge != Self(0,0)).then_some(edge)
+    }
+
+    pub fn drag(self, ctx: Ctx, r: Rect, dx: f32, dy: f32) -> Rect {
+        let (sx,sy) = (self.0 as f32, self.1 as f32);
+        let (w,h) = settings_size(ctx, (r.w+sx*dx.round(), r.h+sy*dy.round()));
+        let axis = |start: f32, end: f32, length: f32, side: i8, room: f32| {
+            if side < 0 {
+                let pos = (end-length).max(MARGIN);
+                (pos, end-pos)
+            } else if side > 0 {
+                (start, length.min(room-MARGIN-start))
+            } else {
+                (start, end-start)
+            }
+        };
+        let (x,w) = axis(r.x,r.right(),w,self.0,ctx.w);
+        let (y,h) = axis(r.y,r.bottom(),h,self.1,ctx.h);
+        rect(x,y,w,h)
+    }
+}
+
 pub fn middle(ctx: Ctx, s: (f32, f32)) -> Rect {
     rect(((ctx.w - s.0) / 2.0).round(), ((ctx.h - s.1) / 2.0 - 12.0).max(MARGIN).round(), s.0, s.1)
 }
@@ -176,6 +216,20 @@ mod tests {
     use smooth_core::config::DiskShows;
     use smooth_platform::power::Battery;
     use smooth_platform::stats::{Disk, Stats};
+    #[test]
+    fn resizing_settings_keeps_the_opposite_corner_fixed() {
+        let ctx = Ctx { apps: 0, monitor: 1, w: 1920., h: 1080. };
+        let r = rect(140.,120.,880.,620.);
+        let top_left = ResizeEdge::hit(r,145.,125.).unwrap();
+        let small = top_left.drag(ctx,r,5000.,5000.);
+        assert_eq!((small.w,small.h),(752.,510.));
+        assert_eq!((small.right(),small.bottom()),(r.right(),r.bottom()));
+        let large = ResizeEdge(1,1).drag(ctx,r,5000.,5000.);
+        assert_eq!((large.x,large.y),(r.x,r.y));
+        assert!(large.right()<=ctx.w-MARGIN && large.bottom()<=ctx.h-MARGIN);
+        assert!(ResizeEdge::hit(r,r.cx(),r.cy()).is_none());
+    }
+
     fn screen(w: f32, h: f32) -> (Ctx, State) {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         (Ctx { apps: 0, monitor: 0, w, h }, State::new(Default::default(), look))

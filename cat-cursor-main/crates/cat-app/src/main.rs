@@ -32,7 +32,7 @@ fn smooth_info() -> serde_json::Value {
     serde_json::json!({
         "protocol": 1,
         "capabilities":{"characters":26,"toys":9,"room_size":[50,120],"scene_points":5},
-        "version": concat!(env!("CARGO_PKG_VERSION"), "-smooth.541"),
+        "version": concat!(env!("CARGO_PKG_VERSION"), "-smooth.542"),
         "options": [
             {"key":"bounce","label":"Ball rebound","choices":["Soft","Normal","Springy"],"default":1},
             {"key":"idle_motion","label":"Idle animation","choices":["Adaptive","Full FPS"],"default":0}

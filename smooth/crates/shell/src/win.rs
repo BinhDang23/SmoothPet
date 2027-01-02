@@ -115,7 +115,7 @@ thread_local! {
     /// Asked once, until a setting of Windows changes.
     static LINES: Cell<Option<u32>> = const { Cell::new(None) };
     static QUEUE: RefCell<VecDeque<Ev>> = const { RefCell::new(VecDeque::new()) };
-    static TEXT_CURSOR: Cell<bool> = const { Cell::new(false) };
+    static POINTER: Cell<PCWSTR> = const { Cell::new(IDC_ARROW) };
     static HIGH: Cell<u16> = const { Cell::new(0) };
     static CALLED: Cell<bool> = const { Cell::new(false) };
     static WATCHED: Cell<isize> = const { Cell::new(0) };
@@ -157,11 +157,19 @@ pub fn next() -> Option<Ev> {
     }
     e
 }
-/// The pointer over text: a text cursor.
-pub fn text_cursor(on: bool) {
-    if TEXT_CURSOR.replace(on) != on {
+pub fn pointer(edge: Option<crate::layout::ResizeEdge>, text: bool) {
+    use crate::layout::ResizeEdge;
+    let cursor = match edge {
+        Some(ResizeEdge(0, _)) => IDC_SIZENS,
+        Some(ResizeEdge(_, 0)) => IDC_SIZEWE,
+        Some(ResizeEdge(x, y)) if x == y => IDC_SIZENWSE,
+        Some(_) => IDC_SIZENESW,
+        None if text => IDC_IBEAM,
+        None => IDC_ARROW,
+    };
+    if POINTER.replace(cursor) != cursor {
         unsafe {
-            if let Ok(c) = LoadCursorW(None, if on { IDC_IBEAM } else { IDC_ARROW }) {
+            if let Ok(c) = LoadCursorW(None, cursor) {
                 SetCursor(Some(c));
             }
         }
@@ -225,7 +233,7 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 push(Ev::Wheel(me, Wheel::new((w.0 >> 16) as i16 as i32), x, y));
             }
             WM_SETCURSOR => {
-                if let Ok(c) = LoadCursorW(None, if TEXT_CURSOR.get() { IDC_IBEAM } else { IDC_ARROW }) {
+                if let Ok(c) = LoadCursorW(None, POINTER.get()) {
                     SetCursor(Some(c));
                 }
                 return LRESULT(1);

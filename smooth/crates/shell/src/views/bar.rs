@@ -860,7 +860,7 @@ pub fn music_color(st: &State) -> Color {
 pub fn shot_place(st: &State) -> Option<Rect> {
     let p = st.stash.get(st.shot?.id)?.picture?;
     let w = (SHOT_H * p.w as f32 / p.h.max(1) as f32).clamp(SHOT_H, 64.0).round();
-    Some(rect(SHOT_GAP, (PILL_H - SHOT_H) / 2.0, w, SHOT_H))
+    Some(rect(star_width(st) + SHOT_GAP, (PILL_H - SHOT_H) / 2.0, w, SHOT_H))
 }
 
 fn expand(st: &State, template: &str, name: &str) -> String {
@@ -887,14 +887,17 @@ fn pill_action(st: &State) -> Act {
 }
 // Always reserve a single slot. Changes in progress or battery state never
 // shift the playback buttons while a pointer is over them.
-fn side_action(f: &mut Flow, st: &State, mode: Pill) {
-    if st.cfg.studio.get("secondary", 1) == 0 || st.cfg.studio.get("controls", 1) == 0 {
+fn star_width(st: &State) -> f32 {
+    if st.cfg.studio.get("secondary", 1) != 0 && st.cfg.studio.get("controls", 1) != 0 { 43. } else { 0. }
+}
+fn side_action(f: &mut Flow, st: &State, mode: &Pill) {
+    if star_width(st) == 0. {
         return;
     }
-    f.add(36., |ui, r| {
+    f.add(star_width(st), |ui, r| {
         let c = ui.c;
         // A right press does what this slot used to do when something was going on.
-        let alt = if st.timer.is_some() && mode != Pill::Timer {
+        let alt = if st.timer.is_some() && mode != &Pill::Timer {
             Act::TimerPause
         } else if st.battery.is_some_and(|b| !b.plugged && b.percent <= 20) {
             Act::Open(What::Quick(Quick::Power))
@@ -903,7 +906,7 @@ fn side_action(f: &mut Flow, st: &State, mode: Pill) {
         } else {
             Act::Deck(3, 0)
         };
-        let cell = r.center(36., 36.);
+        let cell = r.center(36., 36.).offset(3.5, 0.);
         let gold = smooth_core::color::rgb(0xffb433);
         if st.star_hot || st.star_open {
             ui.p.fill(cell, 18., gold.alpha(0.17));
@@ -936,7 +939,7 @@ fn side_action(f: &mut Flow, st: &State, mode: Pill) {
             }
         }
         if st.cfg.home.notifications && !st.notes.is_empty() {
-            ui.p.fill(rect(cell.x + 1.0, cell.y + cell.h - 6.0, 5.0, 5.0), 2.5, c.bad);
+            ui.p.fill(rect(cell.x + 3.0, cell.y + cell.h - 7.0, 5.0, 5.0), 2.5, c.bad);
         }
         let label = if smooth_core::i18n::language_code() == "vi" { "Tác vụ đang chạy" } else { "Running tasks" };
         let s = ui.spot(cell, label, 14., Act::Deck(6, 0));
@@ -944,7 +947,7 @@ fn side_action(f: &mut Flow, st: &State, mode: Pill) {
         s.alt = alt;
     });
 }
-fn controls(f: &mut Flow, st: &State, mode: Pill) {
+fn controls(f: &mut Flow, st: &State) {
     if st.cfg.studio.get("controls", 1) == 0 {
         return;
     }
@@ -965,20 +968,24 @@ fn controls(f: &mut Flow, st: &State, mode: Pill) {
         }
     }
     key(volume_glyph(st), "Mute · scroll for volume", Act::Mute);
-    if mode != Pill::Idle {
-        side_action(f, st, mode);
-    }
+}
+fn pill(f: &mut Flow, st: &State) {
+    let mode = st.pill();
+    side_action(f, st, &mode);
+    pill_content(f, st, mode);
+    if st.cfg.studio.get("controls", 1) == 0 { return; }
     f.add(25., |ui, r| {
         let s = ui.icon_button(r.center(24., 28.), if st.cfg.bar.edge == Edge::Top { g::DOWN } else { g::UP }, "Pill Hub", Act::Toggle(What::Widget(Island::Pill)));
         s.tip = Some(crate::local::label("Hub · Right-click for tools").into());
         s.alt = Act::Deck(2, 0);
     });
+    f.gap(5.);
 }
-fn pill(f: &mut Flow, st: &State) {
+fn pill_content(f: &mut Flow, st: &State, mode: Pill) {
     let c = f.c;
-    match st.pill() {
+    match mode {
         Pill::Idle => {
-            f.gap(7.0);
+            if star_width(st) == 0. { f.gap(7.); }
             let smart = st.cfg.studio.get("smart", 1) != 0;
             let alerts = st.cfg.home.notifications && !st.notes.is_empty();
             if let Some(job) = st.live.first().filter(|_| st.cfg.studio.get("live", 1) != 0 && st.cfg.studio.get("pill", 0) == 0) {
@@ -995,7 +1002,7 @@ fn pill(f: &mut Flow, st: &State) {
                     }
                 });
                 f.gap(4.);
-                controls(f, st, Pill::Idle);
+                controls(f, st);
                 f.gap(6.);
                 return;
             }
@@ -1005,9 +1012,7 @@ fn pill(f: &mut Flow, st: &State) {
                     ui.icon_button(r.center(24., 28.), icon, label, action).tip = Some(label.into());
                     ui.p.circle(r.right() - 3., r.cy() - 7., 2.5, c.accent);
                 });
-            } else if st.cfg.studio.get("secondary", 1) != 0 && st.cfg.studio.get("controls", 1) != 0 {
-                side_action(f, st, Pill::Idle);
-            } else {
+            } else if star_width(st) == 0. {
                 f.add(15., |ui, r| {
                     let ink = c.accent.mix(c.text, 0.18);
                     ui.p.spark(r.cx() + 0.5, r.cy(), 6.4, ink);
@@ -1020,7 +1025,7 @@ fn pill(f: &mut Flow, st: &State) {
             }
             f.add((f.wide(&msg, 13.5, 600) + 2.).min(200.), |ui, r| ui.text(&msg, r, 13.5, 600, c.text));
             f.gap(3.);
-            controls(f, st, Pill::Idle);
+            controls(f, st);
             f.gap(5.);
         }
         Pill::Agents => {
@@ -1095,7 +1100,7 @@ fn pill(f: &mut Flow, st: &State) {
             });
             f.gap(14.0);
             f.add(26.0, |ui, r| ui.out.wave = Some((r.center(26.0, 20.0), music_color(st))));
-            controls(f, st, Pill::Media);
+            controls(f, st);
             f.gap(8.0);
         }
         Pill::Timer => {
@@ -1137,7 +1142,6 @@ fn pill(f: &mut Flow, st: &State) {
                     });
                 }
             }
-            side_action(f, st, Pill::Timer);
             f.gap(8.0);
         }
         Pill::Toast => {
@@ -1184,7 +1188,7 @@ fn pill(f: &mut Flow, st: &State) {
                 ui.text(title, rect(r.x, 6.0, r.w, 18.0), 13.0, 600, c.text);
                 ui.text(sub, rect(r.x, 23.0, r.w, 16.0), 11.5, 400, c.dim);
             });
-            f.gap(20.0);
+            f.gap(6.0);
         }
         Pill::Code => {
             let Some(k) = &st.code else { return };

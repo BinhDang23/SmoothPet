@@ -11,6 +11,16 @@
   <img src="docs/images/prism-light.png" width="100%" alt="Thanh Prism với ba chú mèo, trình phát nhạc, ứng dụng đã ghim và trạng thái pin">
 </picture>
 
+<a id="changes"></a>
+
+## Mới trong V5.4.2
+
+Kéo cạnh hoặc góc Cài đặt để chỉnh kích thước. Khi Pill hiện thông báo, tiến độ cài đặt hay ảnh chụp, ngôi sao vàng vẫn mở Tác vụ và mũi tên vẫn mở Hub.
+
+<p align="center"><img src="docs/images/pill-toast-vi.png" width="59%" alt="Thông báo"> <img src="docs/images/pill-shot-vi.png" width="39%" alt="Kéo ảnh chụp từ Pill"></p>
+
+[Thú cưng trên thanh](#pets)　·　[PetCursor](#cursor)　·　[Pill và Cài đặt](#changes)　·　[Khám phá](#gallery)
+
 <a id="start"></a>
 ## Dùng thử SmoothPet
 
@@ -31,7 +41,7 @@ Trong thư mục tải về, chạy một trong hai lệnh sau bằng PowerShell
 
 ~~~powershell
 Get-FileHash .\SmoothPet_Setup.exe -Algorithm SHA256
-Get-FileHash .\SmoothPet-V5.4.1-win64.zip -Algorithm SHA256
+Get-FileHash .\SmoothPet-V5.4.2-win64.zip -Algorithm SHA256
 ~~~
 
 So sánh đủ 64 ký tự với dòng cùng tên trong **SHA256SUMS.txt** của bản phát hành từ nguồn tin cậy. Nếu khác, dừng cài và tải lại. Bên trong thư mục ứng dụng cũng có mã kiểm tra ba tệp EXE của bản phát hành. Sau khi cập nhật riêng một thành phần, hãy đối chiếu với mã của phiên bản mới.
@@ -48,17 +58,21 @@ Thả tệp lên Pill để lát nữa kéo sang cửa sổ khác, hoặc nhấp
 
 <a id="pets"></a>
 
+## Pet Bar · Chọn bạn cùng chơi
+
+Nhấp phải bánh răng trên thanh để vào **Thú cưng**. Bật đảo và chọn vị trí. Với **Pet Party → Trio**, thử chiều dài **330 px** để cả ba có chỗ chơi. Mỗi cột dưới đây dùng một kiểu vẽ khác nhau.
+
+| Smooth | Pixel |
+|:---:|:---:|
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-sakura.png"><img src="docs/images/bar-sakura.webp" width="100%" alt="Sakura · Vuốt ve"></picture><br>**Sakura · Vuốt ve** | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-neon.png"><img src="docs/images/bar-neon.webp" width="100%" alt="Phố đêm · Nhảy múa"></picture><br>**Phố đêm · Nhảy múa** |
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-winter.png"><img src="docs/images/bar-winter.webp" width="100%" alt="Tuyết · Chơi cuộn len"></picture><br>**Tuyết · Chơi cuộn len** | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/bar-lagoon.png"><img src="docs/images/bar-lagoon.webp" width="100%" alt="Đầm xanh · Nhảy đôi"></picture><br>**Đầm xanh · Nhảy đôi** |
+
 <details>
-<summary><b>🐾　Pet Island　·　Chơi cùng bộ ba, thời tiết và XP</b></summary>
+<summary><b>🐾 Cử chỉ, cấp độ và thời tiết trên đảo</b></summary>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pet-snow.png">
-    <img src="docs/images/party.webp" width="78%" alt="Beagle, Samoyed và vịt uyên ương chơi bóng trên Pet Island">
-  </picture>
-</p>
+Chọn **Solo**, **Duo** hoặc **Trio** rồi đặt ngoại hình cho từng vị trí. Có 22 ngoại hình, 16 phông nền và hai kiểu vẽ. Kéo **Chiều dài** từ 128 đến 440 px. Điều chỉnh tốc độ đi bộ từ 30% đến 220% và thời gian chờ trước khi ngủ từ 5 đến 120 giây.
 
-Vào **Thú cưng → Pet Party** và chọn một, hai hoặc ba con. Phối 22 ngoại hình với 16 phông nền. Thử cảnh hồ trăng với nét vẽ Smooth, đổi sang Pixel hoặc bật **Pet Weather** để cảnh thay đổi theo địa điểm bạn đặt trong Thời tiết và tài khoản. Thời tiết trên đảo mặc định tắt với cấu hình mới.
+Khi bật **Pet Weather**, đảo dùng thời tiết của địa điểm đã chọn trong **Thời tiết và tài khoản**. Tắt tùy chọn này để giữ cảnh bạn chọn. Cấu hình mới mặc định tắt Pet Weather.
 
 Nhấp vào phần đảo của từng con. Khi có ba con, mỗi con nhận thao tác trên một phần ba chiều dài đảo.
 
@@ -76,12 +90,20 @@ Với ba con, hãy thử chiều dài 280 px. Bật bong bóng lời thoại r�
 
 </details>
 
+<a id="cursor"></a>
+
+## PetCursor · Bạn đồng hành theo con trỏ
+
+Bật **Cài đặt PetCursor → Bật PetCursor**, rồi chọn một trong 26 nhân vật hoặc nhóm. Thử **Coral Reef** để cá hề, cá đuôi gai xanh và cá cờ cùng bơi, hoặc **Lagoon** để gặp cả năm sinh vật trong hình bên phải.
+
+| Động tác riêng của ba loài | Lagoon |
+|:---:|:---:|
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/marine.png"><img src="docs/images/reef-tricks.webp" width="100%" alt="Sứa, bạch tuộc và cá nóc"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/marine.png"><img src="docs/images/reef-lagoon.webp" width="100%" alt="Năm bạn cùng bơi"></picture> |
+
+Hình bên trái ghép ba lựa chọn để so sánh. Trong ứng dụng, mỗi lần bạn chọn một loài hoặc một nhóm.
+
 <details>
-<summary><b>🐕　PetCursor　·　Phòng chó, hồ cá và đồ chơi</b></summary>
-
-Bật **Cài đặt PetCursor → Bật PetCursor** rồi chọn một trong 26 tùy chọn. **Coral Reef** có cá hề, cá đuôi gai xanh và cá cờ. Chọn **Clownfish**, **Blue Tang** hoặc **Bannerfish** để nuôi riêng. **Lagoon** tập hợp rùa biển, sứa, bạch tuộc, cá đuối và cá nóc.
-
-### V5.4.1 · Chơi với sinh vật biển
+<summary><b>🐠 Thử các cử chỉ dưới nước</b></summary>
 
 | Thao tác | Phản ứng |
 | --- | --- |
@@ -101,6 +123,20 @@ Trong phần xem trước, chọn **Biểu diễn dưới nước → Xem** đ�
 
 <p align="center"><img src="docs/images/Reef-actions.png" width="340" alt="Cho cá ăn và bơi xoáy"></p>
 
+</details>
+
+<details>
+<summary><b>🐕 Phòng thú, đồ chơi và cách di chuyển</b></summary>
+
+| Tùy chỉnh | Cách thử |
+|---|---|
+| Nhân vật | Thử Corgi, Dalmatian, Husky, Beagle hoặc Samoyed. Ngoài chó còn có mèo, hamster, thỏ và ngỗng. |
+| Phòng | Mở phần xem thử, chọn thử phòng trong 15 giây. Kéo kích thước phòng từ 50% đến 120%. |
+| Bóng | Chọn một trong chín loại gồm len, bóng rổ, tennis, bóng biển, chấm bi, bi ve, cao su, bóng đá và ngôi sao. Chọn màu, cỡ và độ nảy rồi kéo thả bóng. |
+| Con trỏ | Chọn tắt dấu chấm, tự động hoặc luôn hiện. Có thể chỉnh bán kính, viền và màu. |
+| Chuyển động | Dùng độ lệch X/Y để đổi vị trí thú so với con trỏ. Chỉnh lực lò xo và độ giảm chấn để thay đổi cách thú đuổi theo. |
+| Hiệu năng | Khi muốn đạt 60 FPS lúc di chuột, đặt FPS cơ bản ở 60 và tắt Tiết kiệm pin. Chế độ tiết kiệm giới hạn ở 15 FPS. |
+
 <p align="center"><img src="docs/images/kennel.png" width="49%" alt="Phòng chó minh họa ba giống chó"> <img src="docs/images/aquarium.png" width="49%" alt="Đàn cá trong hồ Coral Reef"></p>
 
 Hình phòng chó minh họa ba giống để bạn so sánh. Mỗi lần PetCursor hiển thị một thú hoặc một đàn cá. Chọn **Preview → Test room** để xem phòng trong 15 giây và kéo thanh chỉnh kích thước.
@@ -108,6 +144,14 @@ Hình phòng chó minh họa ba giống để bạn so sánh. Mỗi lần PetCur
 Khi bật **Interactive Pet World**, thú có thể ngủ, ghé đảo hoặc ngồi trên mép cửa sổ lúc bạn ngừng di chuột. Muốn mời thú đến ngay, hãy hiện đảo trên màn hình chính rồi chọn **Play together → Visit** khi thú đang ở ngoài phòng.
 
 </details>
+
+### Kéo Cài đặt và sử dụng Pill
+
+Kéo cạnh để chỉnh chiều rộng hoặc chiều cao. Kéo góc để chỉnh cả hai. Kéo vùng trống trên tiêu đề để di chuyển cửa sổ. Trong cùng phiên Smooth, kích thước bạn chọn được giữ khi đổi trang và khi thu nhỏ rồi mở lại. Thanh **Kích thước** ở mục Chung điều chỉnh tỷ lệ toàn giao diện.
+
+Trong **Tiện ích → Pill**, bật **Điều khiển** và **Hoạt động thứ hai** để hiện cả hai nút. Bấm sao vàng để xem Tác vụ, bấm mũi tên để mở Hub, hoặc nhấp phải mũi tên để mở Công cụ. Khi vừa chụp màn hình, kéo hình thu nhỏ sang ứng dụng đích.
+
+<p align="center"><img src="docs/images/compact-vi.png" width="41%" alt="Cài đặt thu gọn"> <img src="docs/images/cursor-vi.png" width="57%" alt="Cài đặt mở rộng"></p>
 
 <a id="hub"></a>
 

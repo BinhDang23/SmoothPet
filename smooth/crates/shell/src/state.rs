@@ -601,6 +601,7 @@ pub struct State {
     /// This is the copy that `--install` made.
     pub installed: bool,
     /// How far the settings were moved from the middle of the screen.
+    pub settings_size: (f32, f32),
     pub settings_at: (f32, f32),
 }
 
@@ -758,6 +759,7 @@ impl State {
             autostart: false,
             startup_busy: false,
             installed: false,
+            settings_size: (crate::views::settings::W, crate::views::settings::H),
             settings_at: (0.0, 0.0),
         }
     }

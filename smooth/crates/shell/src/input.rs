@@ -49,6 +49,7 @@ pub enum Grab {
     Window,
     /// The settings, taken where there is nothing to click: where the pointer was, and how far from the middle they were.
     Sheet((f32, f32), (f32, f32)),
+    Resize(crate::layout::ResizeEdge, Rect, (f32, f32)),
 }
 
 /// Where a file from another program can go when it rests on something of the bar.
@@ -205,6 +206,15 @@ impl App {
             }
             Grab::Island(i, grip) => self.drag_island(n, *i, x - grip),
             Grab::Window => {}
+            Grab::Resize(edge, original, from) => {
+                let ctx = self.screens[n].ctx;
+                let r = edge.drag(ctx, *original, x-from.0, y-from.1);
+                let size = (r.w, r.h);
+                let center = crate::layout::middle(ctx, size);
+                self.st.settings_size = size;
+                let by = (r.x-center.x, r.y-center.y);
+                self.st.settings_at = self.screens[n].move_settings(&self.st, self.motion, by);
+            }
             Grab::Sheet(from, was) => {
                 let by = (was.0 + x - from.0, was.1 + y - from.1);
                 self.st.settings_at = self.screens[n].move_settings(&self.st, self.motion, by);
@@ -254,10 +264,20 @@ impl App {
     }
 
     /// The pointer is at a point of screen `n`, or has left it.
+    fn resize_edge(&self, n: usize, slot: Slot, x: f32, y: f32) -> Option<(crate::layout::ResizeEdge, Rect)> {
+        if slot != Slot::Sheet { return None; }
+        let s = self.screens[n].surface(slot)?;
+        if !matches!(s.what, What::Settings(_)) { return None; }
+        Some((crate::layout::ResizeEdge::hit(s.rect,x,y)?, s.rect))
+    }
+
     pub fn point(&mut self, n: usize, at: Option<(f32, f32)>) {
         let win = self.screens[n].input;
         let hit = at.and_then(|(x, y)| self.screens[n].hit(&self.st, x, y)).filter(|(s, _)| self.shown.menu.is_none() || *s == Slot::Menu).map(|(s, p)| (win, s, p));
         self.pointer = at.map(|(x, y)| (win, x, y));
+        let border = hit.zip(at).and_then(|((_,slot,_),(x,y))| self.resize_edge(n,slot,x,y)).map(|p| p.0);
+        let text = hit.and_then(|(_,slot,p)| self.screens[n].spot(slot,p?)).is_some_and(|(s,_)| s.role == Role::Field);
+        win::pointer(border, text);
         let edge = hit.zip(at).filter(|((_, s, _), (x, y))| self.screens[n].edge(*s, *x, *y).is_some()).map(|(h, _)| (h.0, h.1));
         if edge != self.edge {
             for ((w, slot), on) in [(self.edge, false), (edge, true)].into_iter().filter_map(|(e, on)| Some((e?, on))) {
@@ -321,7 +341,6 @@ impl App {
             self.st.sweep_hover = sweep;
             self.later(Tick::SweepLight, 0);
         }
-        win::text_cursor(spot.as_ref().is_some_and(|s| s.role == Role::Field));
         // Pointing chooses in the switcher only after the cursor has moved.
         if let (Some(What::Switcher), Some(Act::Window(w) | Act::TabTarget(w))) = (self.panel(), spot.as_ref().map(|s| &s.act)) {
             if self.switch_cursor.is_none() {
@@ -520,6 +539,15 @@ impl App {
         if slot == Slot::Sheet && self.shown.settings.is_some() && !self.panel().is_some_and(in_the_middle) {
             self.close(false);
         }
+        if button == Button::Left {
+            if let Some((edge, r)) = self.resize_edge(n,slot,x,y) {
+                self.resume_tray_input(h);
+                if wins::foreground() != h { self.keep_open(h); }
+                win::capture(Some(h));
+                self.grab = Grab::Resize(edge,r,(x,y));
+                return;
+            }
+        }
         if let Some(d) = self.screens[n].edge(slot, x, y).filter(|_| button == Button::Left) {
             win::capture(Some(h));
             self.grab = Grab::Scroll(slot, d);
@@ -621,7 +649,7 @@ impl App {
 
     fn release(&mut self, h: isize, button: Button, sx: i32, sy: i32) {
         let Some(n) = self.index(h) else { return };
-        if matches!(self.grab, Grab::Window) {
+        if matches!(self.grab, Grab::Window | Grab::Resize(..)) {
             self.moved(h, sx, sy);
         }
         let (x, y) = self.screens[n].desktop_point(sx, sy);
@@ -714,7 +742,7 @@ impl App {
                 self.shown.cargo = None;
                 self.dirty |= topic::VIEW;
             }
-            Grab::Text(..) | Grab::Sheet(..) | Grab::Scroll(..) | Grab::Rim(..) => {}
+            Grab::Text(..) | Grab::Resize(..) | Grab::Sheet(..) | Grab::Scroll(..) | Grab::Rim(..) => {}
         }
     }
 

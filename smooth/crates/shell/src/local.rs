@@ -60,7 +60,7 @@ pub fn label(s: &str) -> &str {
         "Open Task Manager" => "Mở Trình quản lý tác vụ",
         "Copy message" => "Sao chép nội dung",
         "Second activity" => "Hoạt động thứ hai",
-        "Show a second action beside music, timers and the greeting" => "Hiện thao tác phụ cạnh nhạc, hẹn giờ và lời chào",
+        "Keep the gold task star on the Pill" => "Giữ ngôi sao vàng mở Tác vụ trên Pill",
         "Shift + wheel on the Pill · 1–6 or Ctrl + Tab in the Hub" => "Shift + lăn chuột trên Pill · 1–6 hoặc Ctrl + Tab trong Hub",
         "Mark complete" => "Đánh dấu hoàn thành",
         "Weather" => "Thời tiết",
